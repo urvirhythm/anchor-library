@@ -14,37 +14,36 @@
 <body>
   <canvas id="atmosphereCanvas"></canvas>
 
-  <!-- TOP NAVIGATION BAR -->
   <header class="topbar">
     <div class="topbar-left">
-      <button id="menuBtn" class="icon-btn" title="Library Wings & Studied Index">☰ Menu</button>
-      <button id="backBtn" class="icon-btn" disabled>← Back</button>
-      <button id="baseCampBtn" class="icon-btn accent-outline">⚓ Base Camp</button>
+      <button id="menuBtn" class="icon-btn" type="button" title="Menu & History">☰ Menu</button>
+      <button id="homeBtn" class="icon-btn primary-subtle" type="button" title="Return to Main Study Home">🏠 Home</button>
+      <button id="backBtn" class="icon-btn" type="button" disabled>← Back</button>
+      <button id="baseCampBtn" class="icon-btn" type="button">⚓ Base Camp</button>
     </div>
 
     <form id="searchForm" class="search-wrap">
-      <input id="searchInput" type="text" placeholder="Search topic, philosopher, book, or half-remembered poem line..." autocomplete="off" />
+      <input id="searchInput" type="text" placeholder="Search any topic, book, thinker, or half-remembered poem line..." autocomplete="off" />
       <button type="submit" class="primary-btn">Explore</button>
     </form>
 
     <div class="topbar-right">
-      <button id="musicModeBtn" class="icon-btn music-pill">🎵 Music</button>
-      <button id="notesBtn" class="icon-btn">🎙️ Talk & Notes</button>
-      <button id="aaBtn" class="icon-btn">Aa</button>
+      <button id="musicModeBtn" class="icon-btn music-pill" type="button">🎵 Music</button>
+      <button id="notesBtn" class="icon-btn" type="button">🎙️ Talk & Notes</button>
+      <button id="aaBtn" class="icon-btn" type="button">Aa</button>
     </div>
   </header>
 
-  <!-- SENSORY & FOCUS RIBBON -->
   <section class="control-ribbon" id="controlRibbon">
     <div class="ribbon-group">
-      <button id="listenBtn" class="pill-btn">🔊 Listen (Reflective 0.84x)</button>
+      <button id="listenBtn" class="pill-btn" type="button">🔊 Listen (0.84x)</button>
       <select id="soundSelect" class="mini-select" aria-label="Ambient Soundscape">
         <option value="off">🔇 Sound: Off</option>
         <option value="om">🕉️ Sacred Om & Tanpura (136.1 Hz)</option>
-        <option value="harp">🌿 Middle-earth Harp & Wind</option>
-        <option value="nocturne">🕯️ Schopenhauer Rain & Nocturne</option>
+        <option value="harp">🌿 Mythic Harp & Wind</option>
+        <option value="nocturne">🕯️ Melancholic Nocturne</option>
         <option value="bowl">🔔 Zen Singing Bowl</option>
-        <option value="cosmic">🌌 Cosmic Deep Space Hum</option>
+        <option value="cosmic">🌌 Cosmic Deep Hum</option>
       </select>
       <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.35" title="Soundscape Volume" />
     </div>
@@ -52,68 +51,71 @@
     <div class="ribbon-group">
       <select id="sceneSelect" class="mini-select" aria-label="Visual Atmosphere">
         <option value="auto">✨ Scene: Auto-Match Topic</option>
-        <option value="mandala">🪷 Sacred Mandala Glow</option>
-        <option value="forest">🍃 Mythic Forest & Lanterns</option>
-        <option value="rain">🌧️ Frankfurt Rain & Candlelight</option>
-        <option value="starfield">✨ Cosmic Starfield</option>
-        <option value="off">📖 Pure Study (No Motion)</option>
+        <option value="mandala">🪷 Sacred Mandala</option>
+        <option value="forest">🍃 Forest & Lanterns</option>
+        <option value="rain">🌧️ Rain & Candlelight</option>
+        <option value="starfield">✨ Starfield</option>
+        <option value="off">📖 No Motion</option>
       </select>
-      <button id="focusLockBtn" class="pill-btn">🔒 Focus Lock: OFF</button>
-      <button id="timerBtn" class="pill-btn">⏱️ 15m Sprint</button>
+      <button id="focusLockBtn" class="pill-btn" type="button">🔒 Focus Lock: OFF</button>
+      <button id="timerBtn" class="pill-btn" type="button">⏱️ 15m Sprint</button>
     </div>
   </section>
 
-  <!-- STATUS / PARKING LOT BANNER -->
-  <div id="statusBanner" class="status-banner hidden"></div>
+  <div id="statusBanner" class="status-banner hidden" role="status"></div>
 
   <!-- MAIN STUDY VIEW -->
   <main id="studyView" class="container">
-    <nav id="breadcrumbBar" class="breadcrumbs"></nav>
     <div id="poemMatchBanner" class="poem-banner hidden"></div>
+
+    <!-- SINGLE EXPANDABLE BRANCHES BAR (NO PERMANENT TOPIC BUTTON CLUTTER) -->
+    <section class="branches-bar-card">
+      <div class="branches-bar-top">
+        <button id="toggleBranchesBtn" class="icon-btn primary-subtle" type="button" aria-expanded="false">
+          🌿 Branches ▾
+        </button>
+        <span class="muted-meta">Expand to pick a discipline (Philosophy, Literature, Psychology, Mysticism, Art, Cosmos)</span>
+      </div>
+      <div id="branchesDrawerPanel" class="branches-panel hidden">
+        <div id="disciplineButtons" class="discipline-row"></div>
+        <div id="disciplineTopics" class="branch-grid"></div>
+      </div>
+    </section>
 
     <article class="study-card">
       <div class="card-header">
-        <span id="wingBadge" class="wing-badge">Consciousness & Epistemology</span>
-        <div class="quick-starters">
-          <button class="chip-starter" data-topic="Shiva and Shakti">Shiva & Shakti</button>
-          <button class="chip-starter" data-topic="The Lord of the Rings by J.R.R. Tolkien">Lord of the Rings</button>
-          <button class="chip-starter" data-topic="Arthur Schopenhauer">Schopenhauer</button>
-          <button class="chip-starter" data-topic="Franz Kafka Metamorphosis and The Trial">Franz Kafka</button>
-          <button class="chip-starter" data-topic="Rumi and Sufism">Rumi</button>
-        </div>
+        <span id="wingBadge" class="wing-badge">LIBRARY</span>
       </div>
 
       <h1 id="topicTitle" class="topic-title">Consciousness & Epistemology</h1>
 
-      <!-- 3-BULLET LOW-SLEEP MEMORY ANCHOR -->
       <div class="memory-box">
         <strong>⚡ 5-Second Memory Anchor</strong>
         <ul id="memoryList"></ul>
       </div>
 
-      <!-- SUB-VIEW TABS -->
       <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="essence">1. Essence & Branches</button>
-        <button class="tab" data-tab="dualLife">2. Philosophy vs. Actual Life</button>
-        <button class="tab" data-tab="trajectory">3. Works & Trajectory</button>
-        <button class="tab" data-tab="deepDive">4. Full Multi-Section Deep Dive</button>
-        <button class="tab" data-tab="library">5. Library Shelf (Videos → Audio → Books)</button>
+        <button class="tab active" type="button" data-tab="essence">1. Essence & Tangents</button>
+        <button class="tab" type="button" data-tab="dualLife">2. Philosophy vs. Actual Life</button>
+        <button class="tab" type="button" data-tab="roundtable">3. Roundtable / Executive Table</button>
+        <button class="tab" type="button" data-tab="trajectory">4. Works & Trajectory</button>
+        <button class="tab" type="button" data-tab="deepDive">5. Deep Dive</button>
+        <button class="tab" type="button" data-tab="library">6. Library Shelf</button>
       </div>
 
-      <!-- TAB PANELS -->
       <section id="tab-essence" class="tab-panel active">
         <p id="essenceText" class="lead-prose"></p>
-        <h3>Connected Branches (Click to Dive Deeper)</h3>
+        <h3>Related Tangents (Click to Explore)</h3>
         <div id="subConceptsGrid" class="branch-grid"></div>
       </section>
 
       <section id="tab-dualLife" class="tab-panel">
         <div class="dual-grid">
-          <div class="dual-col wrote-col">
+          <div class="dual-col">
             <h3>📜 What They Wrote & Preached</h3>
             <p id="wroteText"></p>
           </div>
-          <div class="dual-col lived-col">
+          <div class="dual-col">
             <h3>🕯️ How They Actually Lived</h3>
             <p id="livedText"></p>
           </div>
@@ -121,28 +123,51 @@
         <blockquote id="paradoxQuote" class="paradox-box"></blockquote>
       </section>
 
+      <!-- ROUNDTABLE / EXECUTIVE TABLE -->
+      <section id="tab-roundtable" class="tab-panel">
+        <div class="roundtable-controls">
+          <form id="roundtableForm" class="roundtable-form">
+            <input id="roundtableTopicInput" type="text" placeholder="Place a topic on the table (e.g., grief, ambition, solitude, truth)..." />
+            <button type="submit" class="primary-btn">Gather the Table</button>
+          </form>
+
+          <div class="lens-toggle" role="group" aria-label="Roundtable Perspective Lens">
+            <button id="lensWorkBtn" class="p-tab active" type="button">📜 Lens: From Their Work & Philosophy</button>
+            <button id="lensLifeBtn" class="p-tab" type="button">🕯️ Lens: From Their Actual Life</button>
+          </div>
+        </div>
+
+        <p id="tablePromptLabel" class="muted-meta"></p>
+        <div id="roundtableVoices" class="roundtable-grid"></div>
+
+        <div class="synthesis-box">
+          <h3>🤝 Convergence & Synthesis</h3>
+          <p id="roundtableSynthesis"></p>
+        </div>
+      </section>
+
       <section id="tab-trajectory" class="tab-panel">
-        <div id="trajectoryList" class="trajectory-timeline"></div>
+        <div id="trajectoryList"></div>
       </section>
 
       <section id="tab-deepDive" class="tab-panel">
-        <div id="deepSectionsContainer" class="accordion-stack"></div>
+        <div id="deepSectionsContainer"></div>
       </section>
 
       <section id="tab-library" class="tab-panel">
-        <div id="libraryContainer" class="library-stack"></div>
+        <div id="libraryContainer"></div>
       </section>
     </article>
   </main>
 
-  <!-- DEDICATED MUSIC SANCTUARY VIEW -->
+  <!-- MUSIC SANCTUARY VIEW -->
   <main id="musicView" class="container hidden">
     <div class="music-hero">
       <div>
         <span class="wing-badge">🎵 Music Break Sanctuary</span>
         <h1>Listen, Read Lyrics & Explore the Story Behind Any Song</h1>
       </div>
-      <button id="exitMusicBtn" class="primary-btn">← Return to Study</button>
+      <button id="exitMusicBtn" class="primary-btn" type="button">🏠 Back to Study Home</button>
     </div>
 
     <form id="musicSearchForm" class="music-search-bar">
@@ -151,17 +176,15 @@
     </form>
 
     <div class="music-layout">
-      <!-- LEFT COLUMN: EMBEDDED PLAYERS + STORY + CHORDS -->
       <div class="music-main-col">
         <div class="study-card">
           <h2 id="songTitle">Mythomania — a-ha</h2>
-          <p id="songMeta" class="muted-meta">1990s / True North Era • Art Pop, Synth-Ballad, Nordic Melancholy</p>
+          <p id="songMeta" class="muted-meta"></p>
 
-          <!-- EMBEDDED DIRECT PLAYERS (YOUTUBE + SPOTIFY + SOUNDCLOUD SWITCHER) -->
           <div class="player-tabs">
-            <button class="p-tab active" data-player="youtube">▶ Play on Page (YouTube)</button>
-            <button class="p-tab" data-player="spotify">🟢 Spotify Embed</button>
-            <button class="p-tab" data-player="soundcloud">🟠 SoundCloud Search</button>
+            <button class="p-tab active" type="button" data-player="youtube">▶ YouTube</button>
+            <button class="p-tab" type="button" data-player="spotify">🟢 Spotify</button>
+            <button class="p-tab" type="button" data-player="soundcloud">🟠 SoundCloud</button>
           </div>
           <div id="embeddedPlayerBox" class="player-frame-box"></div>
 
@@ -183,7 +206,6 @@
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: SIDE-BY-SIDE LYRICS PANEL -->
       <aside class="music-lyrics-col study-card">
         <h3>📜 Song Lyrics (On-Page Reader)</h3>
         <pre id="lyricsDisplay" class="lyrics-scroll"></pre>
@@ -191,16 +213,14 @@
     </div>
   </main>
 
-  <!-- SLIDE-OUT MENU (LIBRARY WINGS + STUDIED INDEX + PARKING LOT) -->
+  <!-- SLIDE-OUT MENU -->
   <aside id="sideMenu" class="drawer left-drawer hidden">
     <div class="drawer-head">
-      <h2>📚 Library Wings & Trail</h2>
-      <button id="closeMenuBtn" class="icon-btn">✕</button>
+      <h2>📚 Trail & Notes</h2>
+      <button id="closeMenuBtn" class="icon-btn" type="button">✕</button>
     </div>
     <div class="drawer-body">
-      <button id="pureStudyToggle" class="primary-btn full-width">🧘 Pure Study Mode: OFF</button>
-      <h3>Clickable Library Wings</h3>
-      <div id="wingsList" class="wing-buttons"></div>
+      <button id="pureStudyToggle" class="primary-btn full-width" type="button">🧘 Pure Study Mode: OFF</button>
       <h3>🅿️ Rabbit-Hole Parking Lot</h3>
       <ul id="parkingLotList" class="simple-list"></ul>
       <h3>🧭 Studied Topic Index</h3>
@@ -208,24 +228,24 @@
     </div>
   </aside>
 
-  <!-- LITHIUM-STYLE Aa READER SETTINGS POPOVER -->
+  <!-- Aa READER SETTINGS DRAWER -->
   <aside id="aaDrawer" class="drawer right-drawer hidden">
     <div class="drawer-head">
       <h2>Aa Reader & Paper Settings</h2>
-      <button id="closeAaBtn" class="icon-btn">✕</button>
+      <button id="closeAaBtn" class="icon-btn" type="button">✕</button>
     </div>
     <div class="drawer-body">
       <label>Paper Theme</label>
       <div class="theme-row">
-        <button class="theme-chip" data-set-theme="cream">Warm Cream</button>
-        <button class="theme-chip" data-set-theme="sepia">Soft Sepia</button>
-        <button class="theme-chip" data-set-theme="slate">Twilight Slate</button>
+        <button class="theme-chip" type="button" data-set-theme="cream">Warm Cream</button>
+        <button class="theme-chip" type="button" data-set-theme="sepia">Soft Sepia</button>
+        <button class="theme-chip" type="button" data-set-theme="slate">Twilight Slate</button>
       </div>
       <label>Typography Style</label>
       <div class="theme-row">
-        <button class="font-chip" data-set-font="serif">Literary Serif</button>
-        <button class="font-chip" data-set-font="sans">Clean Sans</button>
-        <button class="font-chip" data-set-font="adhd">ADHD Spaced</button>
+        <button class="font-chip" type="button" data-set-font="serif">Literary Serif</button>
+        <button class="font-chip" type="button" data-set-font="sans">Clean Sans</button>
+        <button class="font-chip" type="button" data-set-font="adhd">ADHD Spaced</button>
       </div>
       <label>Font Size (<span id="fontSizeLabel">18px</span>)</label>
       <input id="fontSizeSlider" type="range" min="15" max="24" value="18" />
@@ -236,12 +256,12 @@
   <aside id="notesDrawer" class="drawer right-drawer hidden">
     <div class="drawer-head">
       <h2>🎙️ Talk & Exam Notes</h2>
-      <button id="closeNotesBtn" class="icon-btn">✕</button>
+      <button id="closeNotesBtn" class="icon-btn" type="button">✕</button>
     </div>
     <div class="drawer-body">
-      <button id="dictateBtn" class="primary-btn full-width">🎤 Start Speaking Your Understanding</button>
-      <textarea id="notesArea" rows="12" placeholder="Speak out loud or type what you understood—then export clean Markdown notes to your laptop or GitHub..."></textarea>
-      <button id="exportNotesBtn" class="icon-btn full-width">💾 Download Study Notes (.md)</button>
+      <button id="dictateBtn" class="primary-btn full-width" type="button">🎤 Start Speaking Your Understanding</button>
+      <textarea id="notesArea" rows="12" placeholder="Speak out loud or type what you understood—then export clean Markdown notes..."></textarea>
+      <button id="exportNotesBtn" class="icon-btn full-width" type="button">💾 Download Study Notes (.md)</button>
     </div>
   </aside>
 

@@ -1,136 +1,291 @@
+const DISCIPLINES = {
+  "Philosophy": [
+    "Consciousness & Epistemology",
+    "Arthur Schopenhauer",
+    "Immanuel Kant and Hegel",
+    "Stoicism"
+  ],
+  "Literature": [
+    "The Lord of the Rings by J.R.R. Tolkien",
+    "Franz Kafka Metamorphosis and The Trial",
+    "One Hundred Years of Solitude",
+    "Homer and Boccaccio"
+  ],
+  "Psychology": [
+    "Depth Psychology and the Unconscious",
+    "Attention, ADHD and Working Memory",
+    "Phenomenology of Perception"
+  ],
+  "Mysticism & Traditions": [
+    "Shiva and Shakti",
+    "Rumi and Sufism",
+    "Jiddu Krishnamurti",
+    "The Untethered Soul"
+  ],
+  "Art & Cosmos": [
+    "Sacred Art and Architecture",
+    "Astrophysics and Cosmology"
+  ]
+};
+
 const SEED_TOPICS = {
   "Consciousness & Epistemology": {
-    wing: "consciousness",
+    wing: "Philosophy",
     accent: "#B45309",
     moodPreset: "mandala",
     soundPreset: "om",
-    essence: "Consciousness is the luminous field in which every thought, sensation, and memory appears—while epistemology asks how we can ever be certain of what we know. Rather than being trapped inside the chatter of the mind, awareness is the quiet witness observing that chatter.",
+    essence: "Consciousness is the field in which every thought, feeling, and memory appears, while epistemology asks how we know what we claim to know. Separating awareness from mental commentary helps steady attention when thoughts scatter.",
     memoryAnchors: [
-      "Awareness is the sky; thoughts and emotions are passing weather.",
-      "Epistemology separates direct inner experience from conceptual belief.",
-      "Every rabbit hole connects back to the observer who is asking the question."
+      "Awareness holds thoughts; thoughts do not own awareness.",
+      "Epistemology tests how we know something—via reason, senses, or direct experience.",
+      "Returning to the base question keeps tangents grounded."
     ],
     philosophyVsLife: {
-      wrote: "Philosophers of mind from Descartes to Edmund Husserl argued that pure conscious experience is the only undeniable starting point of knowledge.",
-      lived: "In daily life, even great epistemologists wrestled with anxiety, distraction, and emotional blind spots—proving intellectual clarity does not automatically quiet the nervous system.",
-      paradox: "Knowing how consciousness works conceptually is different from resting inside awareness when life feels overwhelming."
+      wrote: "Philosophers from Descartes to Husserl treated conscious experience as the primary starting point for examining knowledge and certainty.",
+      lived: "Even rigorous thinkers experienced restlessness, doubt, and everyday human friction outside their books.",
+      paradox: "Understanding how awareness works on paper is different from noticing it mid-spiral."
     },
     trajectory: [
-      { step: "Upanishadic Witness (Sakshi)", note: "Ancient Indian inquiry distinguishing the seer from the seen." },
-      { step: "Cartesian & Kantian Epistemology", note: "Mapping the limits of human perception and reason." },
-      { step: "Phenomenology & Modern Contemplatives", note: "Husserl, Krishnamurti, and Michael A. Singer's Inner Roommate." }
+      { step: "Early Inquiry into Knowing", note: "Questions of appearance, truth, and the observer." },
+      { step: "Modern Epistemology & Phenomenology", note: "Examining perception, framing, and first-person experience." },
+      { step: "Everyday Attention & Metacognition", note: "Noticing when focus shifts and returning intentionally." }
     ],
-    subConcepts: ["Shiva and Shakti", "The Untethered Soul", "Arthur Schopenhauer", "The Lord of the Rings by J.R.R. Tolkien", "Rumi and Sufism"],
+    subConcepts: ["Shiva and Shakti", "Arthur Schopenhauer", "Attention, ADHD and Working Memory"],
     deepSections: [
-      { heading: "1. The Hard Problem & The Witness", content: "While neuroscience maps neural correlates, phenomenology studies first-person lived awareness—how it actually feels to experience light, grief, or stillness." },
-      { heading: "2. Epistemology: How Do We Know?", content: "Rationalism trusts innate reason; empiricism trusts sensory evidence; contemplative traditions trust direct non-dual realization." }
+      { heading: "1. Awareness vs. Content of Mind", content: "A thought about a past event or future worry is content; the quiet capacity noticing that thought is distinct from it." },
+      { heading: "2. Epistemic Humility", content: "Knowing what we don't yet verify keeps inquiry open without forcing premature certainty." }
     ],
     videoLectures: [
-      { title: "The Hard Problem of Consciousness & Phenomenology", trajectoryNote: "1. Descartes → 2. Kant → 3. Lived Awareness", searchQuery: "hard problem of consciousness phenomenology lecture" }
+      { title: "Consciousness & Epistemology Overview", trajectoryNote: "1. Perception -> 2. Justification -> 3. First-Person Awareness", searchQuery: "consciousness and epistemology philosophy lecture" }
     ],
     booksAndAudiobooks: [
-      { title: "The Untethered Soul — Michael A. Singer", type: "Book & Audiobook Reference", why: "Practical guide to separating the witness from the anxious inner narrator." }
-    ]
-  },
-  "The Lord of the Rings by J.R.R. Tolkien": {
-    wing: "literature",
-    accent: "#15803D",
-    moodPreset: "forest",
-    soundPreset: "harp",
-    essence: "More than a fantasy quest, Tolkien's legendarium is a philological mythology about mortality, mercy, and 'Eucatastrophe'—the sudden joyous turn when all hope seems lost. The Ring corrupts precisely because it promises the power to force the world to obey one's will.",
-    memoryAnchors: [
-      "Eucatastrophe: sudden grace arriving at the edge of despair.",
-      "Pity and mercy (Bilbo and Frodo sparing Gollum) ultimately save Middle-earth.",
-      "Language came first for Tolkien; the stories grew to give his invented tongues a home."
-    ],
-    philosophyVsLife: {
-      wrote: "Created an epic of sweeping heroism, ancient Elvish languages, and cosmic battles between shadow and light.",
-      lived: "Lived a quiet, pipe-smoking Oxford professor's life shaped by World War I trench trauma, deep devotion to his wife Edith, and a hatred of industrial machinery.",
-      paradox: "Out of the mud of the Somme, a quiet academic wove a mythology honoring small, ordinary creatures over conquerors."
-    },
-    trajectory: [
-      { step: "Beowulf & Northern Philology", note: "Old English heroism and the beauty of doomed courage." },
-      { step: "The Hobbit & The Lord of the Rings", note: "From children's fable to mythic meditation on power and mortality." },
-      { step: "The Silmarillion & Mythopoeia", note: "Sub-creation as a human reflection of divine creativity." }
-    ],
-    subConcepts: ["The Silmarillion", "Mythopoeia", "Beowulf", "Consciousness & Epistemology"],
-    deepSections: [
-      { heading: "1. Sub-Creation & Mythopoeia", content: "Tolkien argued humans are 'sub-creators' who mirror cosmic creation through myth, restoring wonder to familiar trees, stars, and sorrow." },
-      { heading: "2. The Burden of the Ring", content: "Unlike conventional magic items, the One Ring magnifies the wearer's own desire to dominate—even good intentions twist into tyranny." }
-    ],
-    videoLectures: [
-      { title: "Tolkien's Philosophy of Mythopoeia & Eucatastrophe", trajectoryNote: "1. WWI Trenches → 2. Philology → 3. The Ring as Will-to-Power", searchQuery: "JRR Tolkien philosophy mythopoeia eucatastrophe lecture" }
-    ],
-    booksAndAudiobooks: [
-      { title: "The Lord of the Rings (Unabridged Dramatized & Narrated Editions)", type: "Audiobook & Novel", why: "Best experienced aloud to hear Tolkien's poetic cadence and Elvish verse." }
-    ]
-  },
-  "Arthur Schopenhauer": {
-    wing: "philosophy",
-    accent: "#4338CA",
-    moodPreset: "rain",
-    soundPreset: "nocturne",
-    essence: "Schopenhauer saw reality as driven by a blind, restless striving he called 'The Will'—the root of human suffering. Yet he offered two escapes: losing the ego in pure aesthetic contemplation (especially music) and universal compassion.",
-    memoryAnchors: [
-      "The world is both Will (blind striving) and Representation (mental appearance).",
-      "Music is the highest art because it expresses the Will directly without concepts.",
-      "Compassion dissolves the illusion that you and another person are truly separate."
-    ],
-    philosophyVsLife: {
-      wrote: "Preached ascetic renunciation of desire, pessimism about human happiness, and detachment from worldly vanity.",
-      lived: "Lived comfortably in Frankfurt off his family inheritance, dined well at the Englischer Hof, played the flute daily, and doted on his beloved poodles.",
-      paradox: "The philosopher of cosmic pessimism savored good wine, music, and lively conversation while warning others against attachment."
-    },
-    trajectory: [
-      { step: "Kant & The Upanishads", note: "Fused Kant's thing-in-itself with Indian non-dual texts." },
-      { step: "The World as Will and Representation (1818)", note: "His masterwork ignored for decades before reshaping European thought." },
-      { step: "Influence on Nietzsche, Freud & Kafka", note: "Paved the way for depth psychology and existential literature." }
-    ],
-    subConcepts: ["Franz Kafka Metamorphosis and The Trial", "Shiva and Shakti", "Consciousness & Epistemology"],
-    deepSections: [
-      { heading: "1. Why Music Holds the Highest Place", content: "While painting copies visible objects, music bypasses appearances altogether and speaks directly to the innermost movement of existence." },
-      { heading: "2. The Hedgehog's Dilemma", content: "Humans need warmth from one another yet wound each other when they get too close—requiring polite distance." }
-    ],
-    videoLectures: [
-      { title: "Arthur Schopenhauer — The School of Life & Full Philosophy Lecture", trajectoryNote: "1. The Blind Will → 2. Aesthetic Escape → 3. Compassion", searchQuery: "Arthur Schopenhauer philosophy lecture music will" }
-    ],
-    booksAndAudiobooks: [
-      { title: "The World as Will and Representation (Public Domain)", type: "Free ePub / LibriVox Audio", why: "His foundational text bridging Kantian philosophy and Eastern metaphysics." }
+      { title: "The Problems of Philosophy — Bertrand Russell", type: "Classic Text / Audio", why: "Clear introduction to appearance, reality, and how knowledge is formed." }
     ]
   },
   "Shiva and Shakti": {
-    wing: "mysticism",
+    wing: "Mysticism & Traditions",
     accent: "#9D174D",
     moodPreset: "mandala",
     soundPreset: "om",
-    essence: "In Kashmir Shaivism, Shiva is Prakasha (pure, silent, unmoving consciousness) and Shakti is Vimarsha (dynamic creative energy, feeling, and manifestation). Neither is complete alone: consciousness without energy is static, and energy without consciousness is blind.",
+    essence: "In non-dual Shaiva thought, Shiva represents pure consciousness (Prakasha) and Shakti represents dynamic creative energy and expressive power (Vimarsha). Together they describe stillness and movement as inseparable aspects of one reality.",
     memoryAnchors: [
-      "Shiva = Pure Witness Consciousness (Prakasha); Shakti = Living Creative Energy (Vimarsha).",
-      "Operating on energy alone leads to burnout; integrating witness awareness brings clarity.",
-      "Spanda is the sacred vibration uniting stillness and movement."
+      "Shiva = pure consciousness; Shakti = active creative energy.",
+      "Energy without grounding can feel scattered; stillness without movement can feel inert.",
+      "Integration is about pairing drive with clear presence."
     ],
     philosophyVsLife: {
-      wrote: "Kashmir Shaiva masters like Abhinavagupta taught that everyday sensory life, art, and emotion are vehicles for awakening rather than obstacles.",
-      lived: "Abhinavagupta was both a rigorous philosopher and a passionate connoisseur of poetry, drama, and music in 10th-century Kashmir.",
-      paradox: "True renunciation in non-dual Tantra is not fleeing the world, but experiencing energy while anchored in stillness."
+      wrote: "Non-dual texts describe consciousness and energy as mutually illuminating rather than warring opposites.",
+      lived: "Practitioners and poets in these traditions worked with devotion, discipline, aesthetic feeling, and daily life.",
+      paradox: "Moving with strong creative energy feels very different when anchored in quiet awareness."
     },
     trajectory: [
-      { step: "Shiva Sutras & Spanda Karikas", note: "Foundational texts on consciousness and vibration." },
-      { step: "Abhinavagupta's Tantraloka", note: "Grand synthesis of aesthetics, philosophy, and non-dual awareness." },
-      { step: "Modern Contemplative Integration", note: "Balancing restless creative drive with grounded presence." }
+      { step: "Foundational Shaiva Sutras", note: "Early formulations of awareness, vibration, and recognition." },
+      { step: "Kashmir Shaiva Synthesis", note: "Uniting metaphysics, aesthetics, and inner recognition." },
+      { step: "Personal Integration", note: "Balancing momentum and calm clarity in daily life." }
     ],
-    subConcepts: ["Kashmir Shaivism", "Consciousness & Epistemology", "Rumi and Sufism"],
+    subConcepts: ["Consciousness & Epistemology", "Rumi and Sufism", "Sacred Art and Architecture"],
     deepSections: [
-      { heading: "1. Prakasha & Vimarsha", content: "Like a mirror (Shiva) and its capacity to reflect vibrant images (Shakti), consciousness and energy are two sides of one reality." }
+      { heading: "1. Consciousness and Energy Together", content: "Rather than treating energy as a problem to suppress, non-dual framing treats energy as the living expression of awareness." }
     ],
     videoLectures: [
-      { title: "Kashmir Shaivism: Shiva, Shakti & Abhinavagupta", trajectoryNote: "1. Dualism vs Non-Dualism → 2. Spanda Vibration → 3. Aesthetics", searchQuery: "Kashmir Shaivism Shiva Shakti Abhinavagupta lecture" }
+      { title: "Shiva and Shakti: Consciousness and Energy", trajectoryNote: "1. Prakasha & Vimarsha -> 2. Non-Dual Framing -> 3. Practice", searchQuery: "Shiva Shakti consciousness energy philosophy lecture" }
     ],
     booksAndAudiobooks: [
-      { title: "The Recognition Sutras (Pratyabhijnahridayam)", type: "Translation & Commentary", why: "Concise 20-sutra map of how consciousness contracts into individual mind and re-awakens." }
+      { title: "Kashmir Shaivism", type: "Philosophical Tradition", why: "Explores recognition, vibration, and non-dual awareness." }
+    ]
+  },
+  "The Lord of the Rings by J.R.R. Tolkien": {
+    wing: "Literature",
+    accent: "#15803D",
+    moodPreset: "forest",
+    soundPreset: "harp",
+    essence: "Tolkien's story weaves philology, myth, and moral weight around power, mortality, and mercy. The Ring tempts through control, while endurance often comes from small acts of care and loyalty.",
+    memoryAnchors: [
+      "Power that dominates others distorts even well-meaning hands.",
+      "Mercy and patience shape outcomes in unexpected ways.",
+      "Myth gives emotional shape to grief, memory, and hope."
+    ],
+    philosophyVsLife: {
+      wrote: "Crafted grand myths, invented languages, and high stakes of light against shadow.",
+      lived: "Spent decades as a quiet scholar and family man shaped by World War I memories and love of language.",
+      paradox: "Sweeping myth grew out of patient academic study and a desire for quiet home life."
+    },
+    trajectory: [
+      { step: "Philology & Old English", note: "Roots in language history and heroic verse." },
+      { step: "The Hobbit & The Lord of the Rings", note: "Expanding from fairy story to mythic chronicle." },
+      { step: "Broader Legendarium", note: "Creation myths, songs, and elegiac themes." }
+    ],
+    subConcepts: ["Homer and Boccaccio", "Arthur Schopenhauer", "Sacred Art and Architecture"],
+    deepSections: [
+      { heading: "1. Myth and Sub-Creation", content: "Tolkien saw storymaking as shaping secondary worlds that reflect real human truths." }
+    ],
+    videoLectures: [
+      { title: "J.R.R. Tolkien: Myth, Language & Moral Themes", trajectoryNote: "1. Philology -> 2. The Ring -> 3. Hope & Mercy", searchQuery: "JRR Tolkien myth language philosophy lecture" }
+    ],
+    booksAndAudiobooks: [
+      { title: "On Fairy-Stories — J.R.R. Tolkien", type: "Essay / Lecture", why: "Directly explains Tolkien's theory of myth, fantasy, and consolation." }
+    ]
+  },
+  "Arthur Schopenhauer": {
+    wing: "Philosophy",
+    accent: "#4338CA",
+    moodPreset: "rain",
+    soundPreset: "nocturne",
+    essence: "Schopenhauer argued that beneath everyday appearances lies 'Will'—ceaseless striving and desire—while art, especially music, and compassion offer temporary release from inner friction.",
+    memoryAnchors: [
+      "Restless wanting drives much of human dissatisfaction.",
+      "Music and art quiet the constant push of desire.",
+      "Compassion comes from recognizing shared vulnerability."
+    ],
+    philosophyVsLife: {
+      wrote: "Argued for tempering desire, facing reality soberly, and valuing aesthetic contemplation.",
+      lived: "Lived comfortably in Frankfurt, enjoyed good food, played flute, and kept close company with his dogs.",
+      paradox: "Sober, austere ideas on desire coexisted with real enjoyment of music, comfort, and wit."
+    },
+    trajectory: [
+      { step: "Kantian Roots", note: "Building on appearance versus thing-in-itself." },
+      { step: "The World as Will and Representation", note: "Central metaphysics of striving and art." },
+      { step: "Later Literary & Psychological Echoes", note: "Influence on writers and thinkers who followed." }
+    ],
+    subConcepts: ["Franz Kafka Metamorphosis and The Trial", "Consciousness & Epistemology", "Attention, ADHD and Working Memory"],
+    deepSections: [
+      { heading: "1. Why Music Stands Apart", content: "Schopenhauer treated music as expressing inner movement directly rather than copying outer objects." }
+    ],
+    videoLectures: [
+      { title: "Arthur Schopenhauer: Will, Suffering & Music", trajectoryNote: "1. The Will -> 2. Art & Music -> 3. Compassion", searchQuery: "Arthur Schopenhauer will music philosophy lecture" }
+    ],
+    booksAndAudiobooks: [
+      { title: "Essays and Aphorisms — Arthur Schopenhauer", type: "Essays / Audio", why: "Short, readable reflections on life, wisdom, and human habits." }
+    ]
+  },
+  "Franz Kafka Metamorphosis and The Trial": {
+    wing: "Literature",
+    accent: "#0F766E",
+    moodPreset: "rain",
+    soundPreset: "nocturne",
+    essence: "Kafka pairs matter-of-fact prose with unsettling situations—turning family duty, work pressure, and unnamed guilt into sharp studies of estrangement.",
+    memoryAnchors: [
+      "The Metamorphosis centers on sudden alienation and family roles.",
+      "The Trial centers on opaque authority and disorientation.",
+      "Deadpan realism makes surreal events feel uncomfortably close."
+    ],
+    philosophyVsLife: {
+      wrote: "Portrayed entrapment, anxious conscience, and impersonal systems.",
+      lived: "Worked a demanding insurance/legal role in Prague while writing intensely in off-hours.",
+      paradox: "Polite everyday manners masked deep inner strain and sharp literary precision."
+    },
+    trajectory: [
+      { step: "Early Stories & The Metamorphosis", note: "Intimate domestic shock and estrangement." },
+      { step: "The Trial", note: "Institutional opacity and existential dread." },
+      { step: "Modern Resonance", note: "Shaped how modern readers describe alienation." }
+    ],
+    subConcepts: ["Arthur Schopenhauer", "Attention, ADHD and Working Memory"],
+    deepSections: [
+      { heading: "1. Reading The Metamorphosis and The Trial Together", content: "Comparing domestic burden with institutional bewilderment shows how Kafka mapped pressure from different angles." }
+    ],
+    videoLectures: [
+      { title: "Franz Kafka: The Metamorphosis & The Trial", trajectoryNote: "1. Alienation -> 2. Authority -> 3. Style", searchQuery: "Franz Kafka Metamorphosis The Trial lecture" }
+    ],
+    booksAndAudiobooks: [
+      { title: "The Metamorphosis", type: "Novella / Audiobook", why: "Concise entry point into Kafka's voice and themes." }
+    ]
+  },
+  "Rumi and Sufism": {
+    wing: "Mysticism & Traditions",
+    accent: "#B45309",
+    moodPreset: "mandala",
+    soundPreset: "bowl",
+    essence: "Sufism centers on inner refinement, love, and remembrance, with Rumi's poetry using longing, stories, and imagery to point beyond rigid labels.",
+    memoryAnchors: [
+      "Yearning can deepen awareness rather than only hurt.",
+      "Stories and metaphors often open what arguments close.",
+      "Inner clarity comes through steady devotion and reflection."
+    ],
+    philosophyVsLife: {
+      wrote: "Wrote lyrical poetry and parables of love, surrender, and awakening.",
+      lived: "Was a scholar and teacher whose meeting with Shams of Tabriz shifted his creative voice.",
+      paradox: "Formal scholarship and ecstatic poetry met in one life."
+    },
+    trajectory: [
+      { step: "Sufi Foundations", note: "Inner discipline, love, and contemplation." },
+      { step: "Rumi's Poetic Turn", note: "Parables, ghazals, and the Masnavi." },
+      { step: "Cross-Cultural Reading", note: "Resonates with readers drawn to poetry and mysticism." }
+    ],
+    subConcepts: ["Shiva and Shakti", "Consciousness & Epistemology"],
+    deepSections: [
+      { heading: "1. Parable and Direct Insight", content: "Rumi frequently uses everyday stories to shift perspective gently." }
+    ],
+    videoLectures: [
+      { title: "Rumi & Sufi Poetry", trajectoryNote: "1. Sufi Path -> 2. Stories -> 3. Poetic Voice", searchQuery: "Rumi Sufi poetry philosophy lecture" }
+    ],
+    booksAndAudiobooks: [
+      { title: "Selected Poems of Rumi", type: "Poetry", why: "Accessible entry into his imagery and themes." }
+    ]
+  },
+  "Attention, ADHD and Working Memory": {
+    wing: "Psychology",
+    accent: "#0F766E",
+    moodPreset: "starfield",
+    soundPreset: "bowl",
+    essence: "An interest-driven, associative mind jumps fast when a related idea sparks curiosity—making external anchors, clear stopping points, and low-friction summaries essential.",
+    memoryAnchors: [
+      "Curiosity jumps are a feature of associative thinking, not a moral flaw.",
+      "Low sleep shrinks working memory—externalize your trail instead of holding it all in your head.",
+      "Short, structured blocks beat long walls of text."
+    ],
+    philosophyVsLife: {
+      wrote: "Cognitive and clinical research explains executive function, working memory limits, and interest-based attention.",
+      lived: "In daily life, tips only stick when they match your real energy, sleep, and environment.",
+      paradox: "Knowing productivity rules doesn't help if the system itself causes friction."
+    },
+    trajectory: [
+      { step: "Working Memory Limits", note: "Why holding too many open loops causes mental fatigue." },
+      { step: "Associative Spirals", note: "How one idea triggers another across disciplines." },
+      { step: "External Scaffolding", note: "Using parking lots, timers, and audio to stay grounded." }
+    ],
+    subConcepts: ["Consciousness & Epistemology", "Arthur Schopenhauer"],
+    deepSections: [
+      { heading: "1. Tethering Tangents", content: "Saving a tangent for later lets you honor curiosity without losing the thread you started with." }
+    ],
+    videoLectures: [
+      { title: "Working Memory, Attention & Focus", trajectoryNote: "1. Cognitive Load -> 2. Context Switching -> 3. External Aids", searchQuery: "working memory attention executive function lecture" }
+    ],
+    booksAndAudiobooks: [
+      { title: "Cognitive Psychology & Attention", type: "Topic Guide", why: "Helps design study habits around how attention actually works." }
     ]
   }
 };
+
+const ROUNDTABLE_PANEL = [
+  {
+    name: "Arthur Schopenhauer",
+    role: "Philosopher of Will & Art",
+    fromWork: (t) => `Viewed through the lens of striving and representation, "${t}" reveals how human desire and mental framing shape what we experience—while art and quiet contemplation offer a pause from constant wanting.`,
+    fromLife: (t) => `Speaking as someone who lived comfortably in Frankfurt, loved music and his dogs, and argued fiercely in person: I often preached detachment while still enjoying good food, wit, and strong opinions about "${t}".`,
+    reply: (t) => `I agree that habit and desire color "${t}", though I am less quick to trust pure optimism than some here.`
+  },
+  {
+    name: "J.R.R. Tolkien",
+    role: "Philologist & Mythmaker",
+    fromWork: (t) => `In mythic terms, "${t}" matters most through story, language, and moral weight—especially how ordinary loyalty and sudden turning points ('eucatastrophe') meet difficult trials.`,
+    fromLife: (t) => `As a quiet scholar shaped by war, family, and old languages, I looked at "${t}" through the lens of memory, home, and enduring craft rather than grand spectacle.`,
+    reply: (t) => `A story about "${t}" rings truest when it respects small, faithful details rather than chasing power.`
+  },
+  {
+    name: "Rumi",
+    role: "Sufi Poet & Mystic",
+    fromWork: (t) => `Through poetry and longing, "${t}" is not merely a puzzle for the intellect to solve—it is something the heart tastes, questions, and transforms through lived devotion.`,
+    fromLife: (t) => `Having moved from formal learning into passionate verse after meeting Shams, I know firsthand that "${t}" can shift when an encounter breaks open old walls.`,
+    reply: (t) => `Even when we argue concepts around "${t}", let the heart stay open enough to listen.`
+  },
+  {
+    name: "Franz Kafka",
+    role: "Modernist Writer",
+    fromWork: (t) => `Placed under a sharper, slightly unsettling light, "${t}" often exposes hidden pressures, contradictions, and unspoken rules we take for granted every day.`,
+    fromLife: (t) => `Working daytime bureaucracy in Prague and writing late at night, I experienced "${t}" through quiet anxiety, precision, and a dry sense of absurdity.`,
+    reply: (t) => `Look closely at the small, awkward details of "${t}"—that is usually where the real tension hides.`
+  }
+];
 
 const DEFAULT_MUSIC = {
   title: "Mythomania",
@@ -138,57 +293,79 @@ const DEFAULT_MUSIC = {
   album: "True North Era / Live Archive",
   year: "2022",
   genres: ["Nordic Art Pop", "Chamber Synth-Ballad", "Melancholic Pop"],
-  inspiration: "Written by Pål Waaktaar-Savoy, 'Mythomania' explores the human habit of weaving grand personal myths to make sense of love, distance, and memory—recorded with sweeping orchestral textures in Bodø, Norway.",
-  meaning: "The song reflects on how two people can inhabit the exact same shared history yet construct entirely different inner legends about what happened.",
+  inspiration: "Written by Pål Waaktaar-Savoy, 'Mythomania' explores how people weave grand personal stories around memory, distance, and longing.",
+  meaning: "Reflects on how two people can share a history yet remember and interpret it in sharply different ways.",
   credits: [
     "Morten Harket — Lead Vocals",
-    "Pål Waaktaar-Savoy — Songwriting, Guitars & Backing Vocals",
-    "Magne Furuholmen — Keyboards, Piano & Art Direction",
-    "Arctic Philharmonic — Orchestral Strings"
+    "Pål Waaktaar-Savoy — Songwriting & Guitars",
+    "Magne Furuholmen — Keyboards & Piano"
   ],
   chords: {
     key: "A Minor",
-    progression: "Am → Fmaj7 → C → G/B",
+    progression: "Am -> Fmaj7 -> C -> G/B",
     pianoNotes: ["A3-C4-E4", "F3-A3-C4-E4", "C4-E4-G4", "B3-D4-G4"],
-    guitarTabs: "Am (x02210) → Fmaj7 (xx3210) → C (x32010) → G/B (x20033)"
+    guitarTabs: "Am (x02210) -> Fmaj7 (xx3210) -> C (x32010) -> G/B (x20033)"
   },
-  lyrics: `Mythomania — a-ha (Lyrics Reader)\n\nUse the search bar above to load synced public/indexed lyrics from LRCLIB for any song, or press Play on the embedded YouTube / Spotify player to listen right here while exploring the chords and story.`,
+  lyrics: "Mythomania — a-ha\n\nSearch any song title, artist, or lyric line above to query LRCLIB and your backend for lyrics, credits, and chords.",
   youtubeSearchQuery: "a-ha Mythomania official"
 };
 
+const HOME_TOPIC = "Consciousness & Epistemology";
+
 let state = {
-  currentTopic: "Consciousness & Epistemology",
-  history: ["Consciousness & Epistemology"],
+  currentTopic: HOME_TOPIC,
+  history: [HOME_TOPIC],
   parkingLot: [],
   focusLock: false,
   pureStudy: false,
+  roundtableTopic: HOME_TOPIC,
+  roundtableLens: "work",
+  selectedDiscipline: Object.keys(DISCIPLINES)[0],
   currentSong: DEFAULT_MUSIC,
   playerType: "youtube"
 };
 
-// =========================================================================
-// INITIALIZATION & EVENT LISTENERS
-// =========================================================================
+let currentScene = "mandala";
+let audioCtx = null;
+let masterGain = null;
+let activeNodes = [];
+
 document.addEventListener("DOMContentLoaded", () => {
-  loadTopic("Consciousness & Epistemology", false);
+  renderDisciplineDrawer();
+  renderRoundtable(state.roundtableTopic, state.roundtableLens);
+  loadTopic(HOME_TOPIC, false);
   renderMusic(DEFAULT_MUSIC);
   initAtmosphereCanvas();
 
-  // Search Study Form
+  // Expandable Branches Button (keeps main screen clean by default)
+  document.getElementById("toggleBranchesBtn").addEventListener("click", () => {
+    const panel = document.getElementById("branchesDrawerPanel");
+    const btn = document.getElementById("toggleBranchesBtn");
+    const isOpen = !panel.classList.contains("hidden");
+    panel.classList.toggle("hidden", isOpen);
+    btn.setAttribute("aria-expanded", String(!isOpen));
+    btn.textContent = isOpen ? "🌿 Branches ▾" : "🌿 Branches ▴";
+  });
+
+  // Top-Bar Home Button
+  document.getElementById("homeBtn").addEventListener("click", () => {
+    showStudyScreen();
+    loadTopic(HOME_TOPIC, true);
+    showBanner("Returned to Home.");
+    setTimeout(hideBanner, 1800);
+  });
+
+  // Main Search Form (always shows a result, even if /api/search isn't configured)
   document.getElementById("searchForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const q = document.getElementById("searchInput").value.trim();
     if (!q) return;
+    showStudyScreen();
     if (state.focusLock) {
       addToParkingLot(q);
       return;
     }
     await fetchAndRenderStudy(q);
-  });
-
-  // Starter Chips
-  document.querySelectorAll(".chip-starter").forEach((btn) => {
-    btn.addEventListener("click", () => fetchAndRenderStudy(btn.dataset.topic));
   });
 
   // Tabs
@@ -201,56 +378,83 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Roundtable Form & Lens Toggle
+  document.getElementById("roundtableForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = document.getElementById("roundtableTopicInput").value.trim();
+    if (!val) return;
+    state.roundtableTopic = val;
+    renderRoundtable(state.roundtableTopic, state.roundtableLens);
+  });
+
+  document.getElementById("lensWorkBtn").addEventListener("click", () => {
+    state.roundtableLens = "work";
+    document.getElementById("lensWorkBtn").classList.add("active");
+    document.getElementById("lensLifeBtn").classList.remove("active");
+    renderRoundtable(state.roundtableTopic, "work");
+  });
+
+  document.getElementById("lensLifeBtn").addEventListener("click", () => {
+    state.roundtableLens = "life";
+    document.getElementById("lensLifeBtn").classList.add("active");
+    document.getElementById("lensWorkBtn").classList.remove("active");
+    renderRoundtable(state.roundtableTopic, "life");
+  });
+
   // Back & Base Camp
   document.getElementById("backBtn").addEventListener("click", () => {
+    showStudyScreen();
     if (state.history.length > 1) {
       state.history.pop();
-      const prev = state.history[state.history.length - 1];
-      fetchAndRenderStudy(prev, false);
+      loadTopic(state.history[state.history.length - 1], false);
     }
   });
+
   document.getElementById("baseCampBtn").addEventListener("click", () => {
-    fetchAndRenderStudy(state.history[0] || "Consciousness & Epistemology");
+    showStudyScreen();
+    loadTopic(state.history[0] || HOME_TOPIC, true);
   });
 
-  // Music Sanctuary Toggle
-  document.getElementById("musicModeBtn").addEventListener("click", () => {
-    document.getElementById("studyView").classList.add("hidden");
-    document.getElementById("musicView").classList.remove("hidden");
-  });
-  document.getElementById("exitMusicBtn").addEventListener("click", () => {
-    document.getElementById("musicView").classList.add("hidden");
-    document.getElementById("studyView").classList.remove("hidden");
-  });
+  // Music Sanctuary
+  document.getElementById("musicModeBtn").addEventListener("click", showMusicScreen);
+  document.getElementById("exitMusicBtn").addEventListener("click", showStudyScreen);
 
-  // Music Search Form
   document.getElementById("musicSearchForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const q = document.getElementById("musicSearchInput").value.trim();
     if (!q) return;
-    showBanner(`Searching MusicBrainz, LRCLIB & Gemini for "${q}"...`);
+    showBanner(`Searching "${q}"...`);
     try {
       const res = await fetch(`/api/search?mode=music&q=${encodeURIComponent(q)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       state.currentSong = data;
       renderMusic(data);
+      hideBanner();
     } catch {
-      showBanner("Loaded local music guide.");
+      const fallbackSong = {
+        ...DEFAULT_MUSIC,
+        title: q,
+        artist: "Search Preview",
+        lyrics: `Showing preview for "${q}". Add GEMINI_API_KEY in Vercel Environment Variables and redeploy for full AI-assisted song notes.`
+      };
+      state.currentSong = fallbackSong;
+      renderMusic(fallbackSong);
+      showBanner(`Showing fallback music card for "${q}".`);
+      setTimeout(hideBanner, 3000);
     }
-    hideBanner();
   });
 
-  // Embedded Player Switcher (YouTube / Spotify / SoundCloud)
-  document.querySelectorAll(".p-tab").forEach((btn) => {
+  document.querySelectorAll(".p-tab[data-player]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".p-tab").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".p-tab[data-player]").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.playerType = btn.dataset.player;
       renderEmbeddedPlayer(state.currentSong);
     });
   });
 
-  // Drawers (Menu, Aa, Notes)
+  // Drawers
   document.getElementById("menuBtn").addEventListener("click", () => toggleDrawer("sideMenu"));
   document.getElementById("closeMenuBtn").addEventListener("click", () => toggleDrawer("sideMenu", false));
   document.getElementById("aaBtn").addEventListener("click", () => toggleDrawer("aaDrawer"));
@@ -258,7 +462,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("notesBtn").addEventListener("click", () => toggleDrawer("notesDrawer"));
   document.getElementById("closeNotesBtn").addEventListener("click", () => toggleDrawer("notesDrawer", false));
 
-  // Lithium-Style Aa Controls
+  // Aa Controls
   document.querySelectorAll("[data-set-theme]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.documentElement.setAttribute("data-theme", btn.dataset.setTheme);
@@ -290,22 +494,30 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("focusLockBtn").addEventListener("click", () => {
     state.focusLock = !state.focusLock;
     document.getElementById("focusLockBtn").textContent = `🔒 Focus Lock: ${state.focusLock ? "ON" : "OFF"}`;
-    showBanner(state.focusLock ? "Focus Lock ON — clicked tangents will save to your Parking Lot." : "Focus Lock OFF.");
-    setTimeout(hideBanner, 2500);
+    showBanner(state.focusLock ? "Focus Lock ON — clicked tangents save to your Parking Lot." : "Focus Lock OFF.");
+    setTimeout(hideBanner, 2200);
   });
 
+  let sprintInterval = null;
   document.getElementById("timerBtn").addEventListener("click", () => {
+    if (sprintInterval) {
+      clearInterval(sprintInterval);
+      sprintInterval = null;
+      document.getElementById("timerBtn").textContent = "⏱️ 15m Sprint";
+      return;
+    }
     let seconds = 15 * 60;
     const btn = document.getElementById("timerBtn");
-    const interval = setInterval(() => {
+    sprintInterval = setInterval(() => {
       seconds--;
       const m = Math.floor(seconds / 60);
       const s = String(seconds % 60).padStart(2, "0");
       btn.textContent = `⏱️ ${m}:${s}`;
       if (seconds <= 0) {
-        clearInterval(interval);
+        clearInterval(sprintInterval);
+        sprintInterval = null;
         btn.textContent = "⏱️ 15m Sprint";
-        showBanner("Sprint complete! Take a break in the Music Sanctuary or review your Parking Lot.");
+        showBanner("Sprint complete!");
       }
     }, 1000);
   });
@@ -324,15 +536,11 @@ document.addEventListener("DOMContentLoaded", () => {
     window.speechSynthesis.speak(utter);
   });
 
-  // Ambient Soundscape Selector
-  document.getElementById("soundSelect").addEventListener("change", (e) => {
-    playAmbientSound(e.target.value);
-  });
+  document.getElementById("soundSelect").addEventListener("change", (e) => playAmbientSound(e.target.value));
   document.getElementById("volumeSlider").addEventListener("input", (e) => {
     if (masterGain) masterGain.gain.value = parseFloat(e.target.value);
   });
 
-  // Voice Dictation & Markdown Export
   document.getElementById("dictateBtn").addEventListener("click", startDictation);
   document.getElementById("exportNotesBtn").addEventListener("click", () => {
     const content = `# Study Notes: ${state.currentTopic}\n\n${document.getElementById("notesArea").value}`;
@@ -344,42 +552,159 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// =========================================================================
-// STUDY FETCH & RENDER
-// =========================================================================
+function renderDisciplineDrawer() {
+  const discRow = document.getElementById("disciplineButtons");
+  const topicsBox = document.getElementById("disciplineTopics");
+  discRow.innerHTML = "";
+
+  Object.keys(DISCIPLINES).forEach((disc) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "disc-btn" + (state.selectedDiscipline === disc ? " active" : "");
+    btn.textContent = disc;
+    btn.addEventListener("click", () => {
+      state.selectedDiscipline = disc;
+      renderDisciplineDrawer();
+    });
+    discRow.appendChild(btn);
+  });
+
+  const list = DISCIPLINES[state.selectedDiscipline] || [];
+  topicsBox.innerHTML = "";
+  list.forEach((topic) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "branch-chip";
+    chip.textContent = `${topic} ->`;
+    chip.addEventListener("click", () => {
+      if (state.focusLock) addToParkingLot(topic);
+      else fetchAndRenderStudy(topic);
+    });
+    topicsBox.appendChild(chip);
+  });
+}
+
+function renderRoundtable(topic, lens) {
+  document.getElementById("roundtableTopicInput").value = topic;
+  document.getElementById("tablePromptLabel").textContent =
+    `On the table right now: "${topic}" (${lens === "life" ? "Perspective from how they lived" : "Perspective from their work & philosophy"})`;
+
+  document.getElementById("roundtableVoices").innerHTML = ROUNDTABLE_PANEL.map((v) => {
+    const statement = lens === "life" ? v.fromLife(topic) : v.fromWork(topic);
+    return `
+      <div class="voice-card">
+        <div class="voice-role">${v.role}</div>
+        <h4>${v.name}</h4>
+        <p>${statement}</p>
+        <div class="voice-reply"><strong>In conversation:</strong> ${v.reply(topic)}</div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("roundtableSynthesis").textContent =
+    lens === "life"
+      ? `Across their real lives, "${topic}" looks less like an abstract slogan and more like a personal tension shaped by temperament, work, and daily circumstances.`
+      : `Bringing these voices together around "${topic}" suggests that analytical clarity, mythic imagination, inner awareness, and candid scrutiny each capture a real piece of the picture.`;
+}
+
+function showStudyScreen() {
+  document.getElementById("musicView").classList.add("hidden");
+  document.getElementById("studyView").classList.remove("hidden");
+}
+
+function showMusicScreen() {
+  document.getElementById("studyView").classList.add("hidden");
+  document.getElementById("musicView").classList.remove("hidden");
+}
+
 async function fetchAndRenderStudy(topic, pushHistory = true) {
-  if (SEED_TOPICS[topic]) {
-    loadTopic(topic, pushHistory);
+  const matchedKey = Object.keys(SEED_TOPICS).find((k) => k.toLowerCase() === topic.toLowerCase());
+  if (matchedKey) {
+    loadTopic(matchedKey, pushHistory);
     return;
   }
-  showBanner(`Exploring "${topic}" across Wikipedia, OpenAlex & Gemini...`);
+
+  showBanner(`Searching for "${topic}"...`);
   try {
     const res = await fetch(`/api/search?mode=study&q=${encodeURIComponent(topic)}`);
-    if (!res.ok) throw new Error("API unavailable");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    SEED_TOPICS[data.title] = data;
-    loadTopic(data.title, pushHistory);
+    const title = data.title || topic;
+    SEED_TOPICS[title] = data;
+    loadTopic(title, pushHistory);
+    hideBanner();
   } catch {
-    showBanner(`Showing offline/fallback card for "${topic}". Deploy on Vercel with GEMINI_API_KEY for full live synthesis.`);
-    setTimeout(hideBanner, 3500);
+    // Fallback to live Wikipedia summary so search ALWAYS returns content
+    try {
+      const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
+      if (wikiRes.ok) {
+        const w = await wikiRes.json();
+        const title = w.title || topic;
+        SEED_TOPICS[title] = {
+          wing: "Library",
+          accent: "#B45309",
+          moodPreset: "mandala",
+          soundPreset: "om",
+          essence: w.extract || `Overview for ${title}.`,
+          memoryAnchors: [`Topic explored: ${title}`, "Check the Library Shelf for video lectures and books."],
+          philosophyVsLife: {
+            wrote: w.extract || `Key ideas associated with ${title}.`,
+            lived: "Historical context and personal background vary across figures and traditions.",
+            paradox: "Concepts gain depth when read alongside human context."
+          },
+          trajectory: [{ step: title, note: "Opened via search" }],
+          subConcepts: ["Consciousness & Epistemology", "Arthur Schopenhauer"],
+          deepSections: [{ heading: "Summary", content: w.extract || `Summary for ${title}.` }],
+          videoLectures: [{ title: `${title} Lecture`, trajectoryNote: "Overview & context", searchQuery: `${title} lecture` }],
+          booksAndAudiobooks: []
+        };
+        loadTopic(title, pushHistory);
+        hideBanner();
+        return;
+      }
+    } catch {}
+
+    // Last-resort local card so search never shows an empty screen
+    SEED_TOPICS[topic] = {
+      wing: "Library",
+      accent: "#B45309",
+      moodPreset: "mandala",
+      soundPreset: "om",
+      essence: `Study card started for "${topic}". Once GEMINI_API_KEY is added in Vercel Environment Variables and redeployed, /api/search will generate full multi-lens notes here.`,
+      memoryAnchors: [`Active query: ${topic}`, "Use the Roundtable tab to hear different lenses on this topic."],
+      philosophyVsLife: {
+        wrote: `Ideas and perspectives surrounding ${topic}.`,
+        lived: `How ${topic} shows up in real life and everyday experience.`,
+        paradox: `Ideas and lived experience often pull in different directions.`
+      },
+      trajectory: [{ step: topic, note: "Added to your study session" }],
+      subConcepts: ["Consciousness & Epistemology"],
+      deepSections: [{ heading: "Note", content: `Created card for "${topic}".` }],
+      videoLectures: [{ title: `${topic} — Search Videos`, trajectoryNote: "Explore lectures", searchQuery: `${topic} explained` }],
+      booksAndAudiobooks: []
+    };
+    loadTopic(topic, pushHistory);
+    showBanner(`Opened card for "${topic}" (using local fallback).`);
+    setTimeout(hideBanner, 2800);
   }
-  hideBanner();
 }
 
 function loadTopic(key, pushHistory = true) {
   const data = SEED_TOPICS[key];
   if (!data) return;
   state.currentTopic = key;
+  state.roundtableTopic = key;
+  renderRoundtable(state.roundtableTopic, state.roundtableLens);
+
   if (pushHistory && state.history[state.history.length - 1] !== key) {
     state.history.push(key);
   }
 
   document.getElementById("backBtn").disabled = state.history.length <= 1;
-  document.getElementById("wingBadge").textContent = (data.wing || "Library Wing").toUpperCase();
+  document.getElementById("wingBadge").textContent = (data.wing || "Library").toUpperCase();
   document.getElementById("topicTitle").textContent = data.title || key;
-  document.getElementById("essenceText").textContent = data.essence;
+  document.getElementById("essenceText").textContent = data.essence || "";
 
-  // Auto Topic Mood
   if (!state.pureStudy) {
     if (data.accent) document.documentElement.style.setProperty("--accent", data.accent);
     if (data.moodPreset && document.getElementById("sceneSelect").value === "auto") {
@@ -387,7 +712,6 @@ function loadTopic(key, pushHistory = true) {
     }
   }
 
-  // Poem / Fragment Banner
   const poemBanner = document.getElementById("poemMatchBanner");
   if (data.detectedPoemMatch) {
     poemBanner.textContent = `📜 ${data.detectedPoemMatch}`;
@@ -396,18 +720,17 @@ function loadTopic(key, pushHistory = true) {
     poemBanner.classList.add("hidden");
   }
 
-  // Memory Anchors
   document.getElementById("memoryList").innerHTML = (data.memoryAnchors || [])
     .map((m) => `<li>${m}</li>`)
     .join("");
 
-  // Connected Branches
   const grid = document.getElementById("subConceptsGrid");
   grid.innerHTML = "";
   (data.subConcepts || []).forEach((sub) => {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "branch-chip";
-    btn.textContent = `🌿 ${sub} →`;
+    btn.textContent = `${sub} ->`;
     btn.addEventListener("click", () => {
       if (state.focusLock) addToParkingLot(sub);
       else fetchAndRenderStudy(sub);
@@ -415,17 +738,14 @@ function loadTopic(key, pushHistory = true) {
     grid.appendChild(btn);
   });
 
-  // Philosophy vs. Life
   document.getElementById("wroteText").textContent = data.philosophyVsLife?.wrote || "";
   document.getElementById("livedText").textContent = data.philosophyVsLife?.lived || "";
-  document.getElementById("paradoxQuote").textContent = `Paradox: ${data.philosophyVsLife?.paradox || ""}`;
+  document.getElementById("paradoxQuote").textContent = data.philosophyVsLife?.paradox || "";
 
-  // Trajectory
   document.getElementById("trajectoryList").innerHTML = (data.trajectory || [])
     .map((t) => `<div class="trajectory-step"><strong>${t.step}</strong><p>${t.note}</p></div>`)
     .join("");
 
-  // Multi-Section Deep Dive
   document.getElementById("deepSectionsContainer").innerHTML = (data.deepSections || [])
     .map(
       (sec) => `
@@ -436,14 +756,13 @@ function loadTopic(key, pushHistory = true) {
     )
     .join("");
 
-  // Priority Library Shelf (Videos -> Audiobooks -> Books & Papers)
   const videosHtml = (data.videoLectures || [])
     .map(
       (v) => `
       <div class="trajectory-step">
-        <strong>🎥 Priority 1 — Deep-Dive Video: ${v.title}</strong>
+        <strong>🎥 Video: ${v.title}</strong>
         <p>${v.trajectoryNote || ""}</p>
-        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.searchQuery)}" target="_blank" rel="noopener">Watch Lecture Trajectory on YouTube ↗</a>
+        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.searchQuery)}" target="_blank" rel="noopener">Search on YouTube ↗</a>
       </div>`
     )
     .join("");
@@ -452,20 +771,17 @@ function loadTopic(key, pushHistory = true) {
     .map(
       (b) => `
       <div class="trajectory-step">
-        <strong>🎧 Priority 2/3 — ${b.type}: ${b.title}</strong>
+        <strong>🎧 ${b.type}: ${b.title}</strong>
         <p>${b.why}</p>
-        <a href="https://archive.org/search?query=${encodeURIComponent(b.title)}" target="_blank" rel="noopener">Search Free Audiobook / Open Text on Internet Archive ↗</a>
+        <a href="https://archive.org/search?query=${encodeURIComponent(b.title)}" target="_blank" rel="noopener">Search on Internet Archive ↗</a>
       </div>`
     )
     .join("");
 
-  document.getElementById("libraryContainer").innerHTML = videosHtml + booksHtml;
+  document.getElementById("libraryContainer").innerHTML = videosHtml + booksHtml || "<p class='muted-meta'>No extra shelf items listed yet.</p>";
   updateSideDrawers();
 }
 
-// =========================================================================
-// MUSIC SANCTUARY & EMBEDDED PLAYERS
-// =========================================================================
 function renderMusic(song) {
   document.getElementById("songTitle").textContent = `${song.title} — ${song.artist}`;
   document.getElementById("songMeta").textContent = `${song.album || ""} ${song.year ? `(${song.year})` : ""} • ${(song.genres || []).join(", ")}`;
@@ -476,11 +792,11 @@ function renderMusic(song) {
   document.getElementById("guitarTabs").textContent = song.chords?.guitarTabs || "";
   document.getElementById("lyricsDisplay").textContent = song.lyrics || "";
 
-  // Interactive Playable Piano Chords
   const pianoRow = document.getElementById("pianoPlayButtons");
   pianoRow.innerHTML = "";
   (song.chords?.pianoNotes || []).forEach((chord) => {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "chord-key-btn";
     btn.textContent = `🎹 Play ${chord}`;
     btn.addEventListener("click", () => playChordPreview());
@@ -502,13 +818,6 @@ function renderEmbeddedPlayer(song) {
   }
 }
 
-// =========================================================================
-// WEB AUDIO SOUNDSCAPES & CHORD SYNTHESIZER
-// =========================================================================
-let audioCtx = null;
-let masterGain = null;
-let activeNodes = [];
-
 function stopAmbientSound() {
   activeNodes.forEach((n) => {
     try { n.stop(); n.disconnect(); } catch {}
@@ -529,8 +838,9 @@ function playAmbientSound(preset) {
     const freqs =
       preset === "om" ? [136.1, 204.15, 272.2] :
       preset === "harp" ? [220, 277.18, 329.63] :
-      preset === "cosmic" ? [65.41, 98.0, 146.83] :
-      [174.61, 261.63];
+      preset === "nocturne" ? [146.83, 174.61, 220] :
+      preset === "bowl" ? [256, 384, 512] :
+      [65.41, 98.0, 146.83];
 
     freqs.forEach((f) => {
       const osc = audioCtx.createOscillator();
@@ -565,19 +875,15 @@ function playChordPreview() {
   } catch {}
 }
 
-// =========================================================================
-// MOVING ATMOSPHERE CANVAS
-// =========================================================================
-let currentScene = "mandala";
 function initAtmosphereCanvas() {
   const canvas = document.getElementById("atmosphereCanvas");
   const ctx = canvas.getContext("2d");
-  const particles = Array.from({ length: 36 }, () => ({
+  const particles = Array.from({ length: 32 }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
-    r: 1.5 + Math.random() * 2.5,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: (Math.random() - 0.5) * 0.35
+    r: 1.5 + Math.random() * 2.2,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3
   }));
 
   function resize() {
@@ -590,7 +896,8 @@ function initAtmosphereCanvas() {
   let angle = 0;
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const mode = document.getElementById("sceneSelect").value === "auto" ? currentScene : document.getElementById("sceneSelect").value;
+    const sel = document.getElementById("sceneSelect").value;
+    const mode = sel === "auto" ? currentScene : sel;
     if (mode !== "off") {
       const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#B45309";
       ctx.strokeStyle = accent;
@@ -600,7 +907,7 @@ function initAtmosphereCanvas() {
         ctx.save();
         ctx.translate(canvas.width / 2, canvas.height / 2);
         ctx.rotate(angle);
-        ctx.globalAlpha = 0.16;
+        ctx.globalAlpha = 0.14;
         for (let i = 1; i <= 4; i++) {
           ctx.beginPath();
           ctx.arc(0, 0, i * 95, 0, Math.PI * 2);
@@ -608,7 +915,7 @@ function initAtmosphereCanvas() {
         }
         ctx.restore();
       } else {
-        ctx.globalAlpha = 0.25;
+        ctx.globalAlpha = 0.22;
         particles.forEach((p) => {
           p.x = (p.x + p.vx + canvas.width) % canvas.width;
           p.y = (p.y + p.vy + canvas.height) % canvas.height;
@@ -623,9 +930,6 @@ function initAtmosphereCanvas() {
   draw();
 }
 
-// =========================================================================
-// HELPERS (DRAWERS, DICTATION, PARKING LOT)
-// =========================================================================
 function toggleDrawer(id, force) {
   const el = document.getElementById(id);
   if (typeof force === "boolean") el.classList.toggle("hidden", !force);
@@ -635,26 +939,24 @@ function toggleDrawer(id, force) {
 function addToParkingLot(item) {
   if (!state.parkingLot.includes(item)) state.parkingLot.push(item);
   updateSideDrawers();
-  showBanner(`Saved "${item}" to Parking Lot until your Focus Lock finishes.`);
-  setTimeout(hideBanner, 2500);
+  showBanner(`Saved "${item}" to Parking Lot.`);
+  setTimeout(hideBanner, 2200);
 }
 
 function updateSideDrawers() {
   document.getElementById("historyList").innerHTML = state.history
-    .map((h) => `<li><button class="branch-chip" onclick="fetchAndRenderStudy('${h.replace(/'/g, "\\'")}')">${h}</button></li>`)
+    .map((h) => `<li><button type="button" class="branch-chip" onclick="showStudyScreen(); fetchAndRenderStudy('${h.replace(/'/g, "\\'")}')">${h}</button></li>`)
     .join("");
   document.getElementById("parkingLotList").innerHTML = state.parkingLot.length
     ? state.parkingLot.map((p) => `<li>${p}</li>`).join("")
-    : "<li>Empty — stay anchored!</li>";
-  document.getElementById("wingsList").innerHTML = Object.keys(SEED_TOPICS)
-    .map((k) => `<button class="branch-chip" onclick="fetchAndRenderStudy('${k.replace(/'/g, "\\'")}')">${k}</button>`)
-    .join("");
+    : "<li>Empty</li>";
 }
 
 function startDictation() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) {
-    showBanner("Speech recognition is supported in Chrome/Edge—or type directly into the box.");
+    showBanner("Speech recognition is not available in this browser—type directly in the box.");
+    setTimeout(hideBanner, 2800);
     return;
   }
   const rec = new SR();
@@ -672,6 +974,7 @@ function showBanner(msg) {
   b.textContent = msg;
   b.classList.remove("hidden");
 }
+
 function hideBanner() {
   document.getElementById("statusBanner").classList.add("hidden");
 }
