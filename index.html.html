@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cream" data-font="serif">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anchor — Personal Library of Alexandria</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap)" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="atmosphereCanvas"></canvas>
+
+  <!-- TOP NAVIGATION BAR (MATCHING GITHUB PAGES DESIGN + HOME & ROUNDTABLE) -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuBtn" class="icon-btn" type="button">☰ Menu</button>
+      <button id="homeBtn" class="icon-btn" type="button">🏠 Home</button>
+      <button id="backBtn" class="icon-btn" type="button" disabled>← Back</button>
+      <button id="baseCampBtn" class="icon-btn" type="button">⚓ Base Camp</button>
+    </div>
+
+    <form id="searchForm" class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Search topic, philosopher, book, or poem line..." autocomplete="off" />
+      <button type="submit" class="primary-btn" title="Search">🔍</button>
+    </form>
+
+    <div class="topbar-right">
+      <select id="sceneSelect" class="mini-select" aria-label="Scene">
+        <option value="auto">✨ Scene: Auto</option>
+        <option value="mandala">🪷 Mandala</option>
+        <option value="forest">🍃 Forest</option>
+        <option value="rain">🌧️ Rain</option>
+        <option value="starfield">✨ Starfield</option>
+        <option value="off">📖 Off</option>
+      </select>
+      <select id="soundSelect" class="mini-select" aria-label="Sound">
+        <option value="off">🔇 Sound</option>
+        <option value="om">🕉️ Sacred Om</option>
+        <option value="harp">🌿 Harp</option>
+        <option value="nocturne">🕯️ Nocturne</option>
+        <option value="bowl">🔔 Bowl</option>
+        <option value="cosmic">🌌 Cosmic</option>
+      </select>
+      <button id="aaBtn" class="icon-btn" type="button">Aa</button>
+      <button id="roundtableNavBtn" class="icon-btn accent-pill" type="button">🎲 Roundtable</button>
+      <button id="musicModeBtn" class="icon-btn music-pill" type="button">🎵 Music</button>
+      <button id="notesBtn" class="icon-btn" type="button">🎙️ Talk & Notes</button>
+    </div>
+  </header>
+
+  <!-- SECOND ROW: TIMER + FOCUS LOCK + PARKING LOT + EXAM MODE -->
+  <section class="control-ribbon">
+    <div class="ribbon-group">
+      <span id="timerDisplay" class="timer-pill">⏳ 15:00</span>
+      <button id="timerStartBtn" class="primary-btn" type="button">Start</button>
+      <button id="timerResetBtn" class="icon-btn" type="button" title="Reset Timer">↺</button>
+      <button id="focusLockBtn" class="pill-btn" type="button">🔒 Focus Lock: OFF</button>
+      <button id="parkingLotBtn" class="pill-btn" type="button">🔖 Parking Lot (<span id="parkingCount">0</span>)</button>
+    </div>
+
+    <div class="ribbon-group">
+      <button id="examModeBtn" class="pill-btn" type="button">🎓 Test Me (Exam Mode)</button>
+    </div>
+  </section>
+
+  <!-- SINGLE EXPANDABLE BRANCHES BAR (REPLACES CLUTTERED TOPIC CHIPS) -->
+  <section class="branches-strip">
+    <div class="branches-header">
+      <button id="toggleBranchesBtn" class="icon-btn accent-pill" type="button" aria-expanded="false">
+        🌿 Branches (Philosophy, Literature, Psychology, Mysticism...) ▾
+      </button>
+      <span id="apiStatusPill" class="muted-meta">Ready</span>
+    </div>
+    <div id="branchesDrawerPanel" class="branches-drawer hidden">
+      <div id="disciplineButtons" class="discipline-row"></div>
+      <div id="disciplineTopics" class="branch-grid"></div>
+    </div>
+  </section>
+
+  <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+  <!-- MAIN STUDY WORKSPACE -->
+  <main id="studyView" class="container">
+    <div class="study-trail-bar">
+      <span class="trail-label">STUDY TRAIL</span>
+      <span id="studyTrailChips" class="trail-chips"></span>
+    </div>
+
+    <div id="poemMatchBanner" class="poem-banner hidden"></div>
+
+    <!-- EXAM MODE CARD (HIDDEN UNTIL CLICKED) -->
+    <section id="examCard" class="study-card exam-box hidden">
+      <div class="card-header">
+        <span class="wing-badge">🎓 Active Recall Check</span>
+        <button id="closeExamBtn" class="icon-btn" type="button">✕ Close</button>
+      </div>
+      <p id="examQuestion" class="lead-prose"></p>
+      <button id="revealAnswerBtn" class="primary-btn" type="button">Reveal Answer</button>
+      <p id="examAnswer" class="paradox-box hidden"></p>
+    </section>
+
+    <!-- TWO-COLUMN WORKSPACE: MAIN STUDY CARD + STICKY TETHERED CONSTELLATION -->
+    <div class="workspace-grid">
+      <div class="workspace-main">
+        <!-- AUDIO NARRATOR + CONCEPT STORYBOARD BAR -->
+        <div class="study-card narrator-card">
+          <div class="narrator-controls">
+            <button id="listenBtn" class="primary-btn" type="button">▶ Listen (British Narrator 0.84x)</button>
+            <button id="stopListenBtn" class="icon-btn" type="button" title="Stop">⏹</button>
+            <button id="storyboardBtn" class="icon-btn" type="button">🎞️ Play Concept Storyboard</button>
+          </div>
+          <div id="storyboardPlayer" class="storyboard-box hidden">
+            <strong id="sbTitle"></strong>
+            <p id="sbText"></p>
+            <div class="sb-nav">
+              <button id="sbPrevBtn" class="icon-btn" type="button">← Prev Slide</button>
+              <span id="sbCounter" class="muted-meta"></span>
+              <button id="sbNextBtn" class="icon-btn" type="button">Next Slide →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN TOPIC CARD -->
+        <article class="study-card">
+          <span id="wingBadge" class="wing-badge">PHILOSOPHY</span>
+          <h1 id="topicTitle" class="topic-title">Consciousness & Epistemology</h1>
+
+          <div class="memory-box">
+            <strong>⚡ 5-Second Memory Anchor</strong>
+            <ul id="memoryList"></ul>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button class="tab active" type="button" data-tab="essence">1. Essence & Tangents</button>
+            <button class="tab" type="button" data-tab="dualLife">2. Philosophy vs. Actual Life</button>
+            <button class="tab" type="button" data-tab="trajectory">3. Works & Trajectory</button>
+            <button class="tab" type="button" data-tab="library">4. Library Shelf</button>
+          </div>
+
+          <section id="tab-essence" class="tab-panel active">
+            <p id="essenceText" class="lead-prose"></p>
+            <h3>Connected Branches</h3>
+            <div id="subConceptsGrid" class="branch-grid"></div>
+          </section>
+
+          <section id="tab-dualLife" class="tab-panel">
+            <div class="dual-grid">
+              <div class="dual-col">
+                <h3>📜 What They Wrote & Preached</h3>
+                <p id="wroteText"></p>
+              </div>
+              <div class="dual-col">
+                <h3>🕯️ How They Actually Lived</h3>
+                <p id="livedText"></p>
+              </div>
+            </div>
+            <blockquote id="paradoxQuote" class="paradox-box"></blockquote>
+          </section>
+
+          <section id="tab-trajectory" class="tab-panel">
+            <div id="trajectoryList"></div>
+          </section>
+
+          <section id="tab-library" class="tab-panel">
+            <div id="libraryContainer"></div>
+          </section>
+        </article>
+      </div>
+
+      <!-- RIGHT SIDEBAR: STICKY TETHERED CONSTELLATION -->
+      <aside class="workspace-side">
+        <div class="study-card sticky-constellation">
+          <div class="constellation-head">
+            <div>
+              <strong>🕸️ Sticky Tethered Constellation</strong>
+              <p id="pinnedNodeLabel" class="muted-meta">Pinned: Consciousness & Epistemology</p>
+            </div>
+            <button id="snapRootBtn" class="icon-btn" type="button">⚓ Root</button>
+          </div>
+          <div id="constellationMap" class="constellation-diagram"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- FRONT-PAGE EXECUTIVE ROUNDTABLE (ANY NAMES YOU ENTER) -->
+    <section id="frontRoundtableSection" class="study-card front-roundtable">
+      <div class="card-header">
+        <span class="wing-badge">🎲 Executive Roundtable — Seat Anyone at the Table</span>
+        <div class="lens-toggle">
+          <button id="lensWorkBtn" class="p-tab active" type="button">📜 From Their Work & Philosophy</button>
+          <button id="lensLifeBtn" class="p-tab" type="button">🕯️ From Their Actual Life</button>
+        </div>
+      </div>
+
+      <h2>Place a Topic & Invite Any Thinkers, Poets, or Figures</h2>
+      <form id="roundtableForm" class="roundtable-form-grid">
+        <input id="roundtableGuestsInput" type="text" placeholder="Enter any names separated by commas (e.g., Simone Weil, Carl Jung, Virginia Woolf, Rumi)..." value="Arthur Schopenhauer, J.R.R. Tolkien, Rumi, Franz Kafka" />
+        <input id="roundtableTopicInput" type="text" placeholder="Topic on the table (e.g., solitude, grief, ambition, meaning)..." value="Solitude and Meaning" />
+        <button type="submit" class="primary-btn">Gather the Table</button>
+      </form>
+
+      <p id="tablePromptLabel" class="muted-meta"></p>
+      <div id="roundtableVoices" class="roundtable-grid"></div>
+      <div class="synthesis-box">
+        <h3>🤝 Emergent Synthesis</h3>
+        <p id="roundtableSynthesis"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MUSIC SANCTUARY VIEW -->
+  <main id="musicView" class="container hidden">
+    <div class="music-hero">
+      <div>
+        <span class="wing-badge">🎵 Music Break Sanctuary</span>
+        <h1>Listen, Read Lyrics & Explore the Story Behind Any Song</h1>
+      </div>
+      <button id="exitMusicBtn" class="primary-btn" type="button">🏠 Back to Study Home</button>
+    </div>
+
+    <form id="musicSearchForm" class="music-search-bar">
+      <input id="musicSearchInput" type="text" placeholder="Search song, artist, or lyric line (e.g., Mythomania a-ha)..." value="Mythomania a-ha" />
+      <button type="submit" class="primary-btn">Find Song & Lyrics</button>
+    </form>
+
+    <div class="music-layout">
+      <div class="study-card">
+        <h2 id="songTitle">Mythomania — a-ha</h2>
+        <p id="songMeta" class="muted-meta"></p>
+        <div class="player-tabs">
+          <button class="p-tab active" type="button" data-player="youtube">▶ YouTube</button>
+          <button class="p-tab" type="button" data-player="spotify">🟢 Spotify</button>
+          <button class="p-tab" type="button" data-player="soundcloud">🟠 SoundCloud</button>
+        </div>
+        <div id="embeddedPlayerBox" class="player-frame-box"></div>
+        <h3>💡 Inspiration</h3>
+        <p id="songInspiration"></p>
+        <h3>🎭 Meaning</h3>
+        <p id="songMeaning"></p>
+        <h3>🎸 Credits</h3>
+        <ul id="songCredits"></ul>
+        <h3>🎹 Chords & Guitar</h3>
+        <p><strong>Progression:</strong> <span id="chordProgression"></span></p>
+        <p><strong>Guitar:</strong> <code id="guitarTabs"></code></p>
+        <div id="pianoPlayButtons" class="piano-row"></div>
+      </div>
+
+      <aside class="study-card">
+        <h3>📜 Song Lyrics</h3>
+        <pre id="lyricsDisplay" class="lyrics-scroll"></pre>
+      </aside>
+    </div>
+  </main>
+
+  <!-- SLIDE-OUT MENU -->
+  <aside id="sideMenu" class="drawer left-drawer hidden">
+    <div class="drawer-head">
+      <h2>📚 Trail & Parking Lot</h2>
+      <button id="closeMenuBtn" class="icon-btn" type="button">✕</button>
+    </div>
+    <div class="drawer-body">
+      <button id="pureStudyToggle" class="primary-btn full-width" type="button">🧘 Pure Study Mode: OFF</button>
+      <h3>🅿️ Rabbit-Hole Parking Lot</h3>
+      <ul id="parkingLotList" class="simple-list"></ul>
+      <h3>🧭 Studied Topic Index</h3>
+      <ul id="historyList" class="simple-list"></ul>
+    </div>
+  </aside>
+
+  <!-- Aa READER SETTINGS & GEMINI KEY DIAGNOSTIC DRAWER -->
+  <aside id="aaDrawer" class="drawer right-drawer hidden">
+    <div class="drawer-head">
+      <h2>Aa Reader & Connection</h2>
+      <button id="closeAaBtn" class="icon-btn" type="button">✕</button>
+    </div>
+    <div class="drawer-body">
+      <label>Paper Theme</label>
+      <div class="theme-row">
+        <button class="theme-chip" type="button" data-set-theme="cream">Warm Cream</button>
+        <button class="theme-chip" type="button" data-set-theme="sepia">Soft Sepia</button>
+        <button class="theme-chip" type="button" data-set-theme="slate">Twilight Slate</button>
+      </div>
+      <label>Typography</label>
+      <div class="theme-row">
+        <button class="font-chip" type="button" data-set-font="serif">Serif</button>
+        <button class="font-chip" type="button" data-set-font="sans">Sans</button>
+        <button class="font-chip" type="button" data-set-font="adhd">ADHD Spaced</button>
+      </div>
+      <label>Font Size (<span id="fontSizeLabel">18px</span>)</label>
+      <input id="fontSizeSlider" type="range" min="15" max="24" value="18" />
+
+      <hr class="divider" />
+      <label><strong>🔑 Gemini Connection (Optional Override)</strong></label>
+      <p class="muted-meta">Uses your Vercel server key automatically. If needed, paste a backup Google AI Studio key below:</p>
+      <input id="backupKeyInput" type="password" placeholder="AIzaSy..." class="full-input" />
+      <button id="saveKeyBtn" class="primary-btn full-width" type="button">Save Key & Test</button>
+    </div>
+  </aside>
+
+  <!-- TALK & NOTES DRAWER -->
+  <aside id="notesDrawer" class="drawer right-drawer hidden">
+    <div class="drawer-head">
+      <h2>🎙️ Talk & Exam Notes</h2>
+      <button id="closeNotesBtn" class="icon-btn" type="button">✕</button>
+    </div>
+    <div class="drawer-body">
+      <button id="dictateBtn" class="primary-btn full-width" type="button">🎤 Start Speaking</button>
+      <textarea id="notesArea" rows="12" placeholder="Speak out loud or type what you understood..."></textarea>
+      <button id="exportNotesBtn" class="icon-btn full-width" type="button">💾 Download Notes (.md)</button>
+    </div>
+  </aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>
