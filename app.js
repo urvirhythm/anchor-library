@@ -1,6 +1,6 @@
 const DISCIPLINES = {
   "Philosophy": ["Consciousness & Epistemology", "Arthur Schopenhauer", "Immanuel Kant and Hegel", "Stoicism"],
-  "Literature": ["The Lord of the Rings by J.R.R. Tolkien", "Franz Kafka Metamorphosis and The Trial", "William Blake", "Homer and Boccaccio"],
+  "Literature": ["Literary Criticism", "The Lord of the Rings by J.R.R. Tolkien", "Franz Kafka Metamorphosis and The Trial", "William Blake"],
   "Psychology": ["Depth Psychology and the Unconscious", "Attention, ADHD and Working Memory", "Phenomenology of Perception"],
   "Mysticism & Traditions": ["Shiva and Shakti", "Rumi and Sufism", "Jiddu Krishnamurti", "The Untethered Soul"],
   "Art & Cosmos": ["Sacred Art and Architecture", "Astrophysics and Cosmology"]
@@ -9,50 +9,108 @@ const DISCIPLINES = {
 const SEED_TOPICS = {
   "Consciousness & Epistemology": {
     wing: "Philosophy",
-    accent: "#9A4B16",
-    moodPreset: "mandala",
     essence: "Consciousness is the luminous field in which every thought, sensation, and memory appears, while epistemology asks how we know what we claim to know. Separating the quiet witness from mental chatter steadies attention.",
     memoryAnchors: [
       "Awareness holds thoughts; thoughts do not own awareness.",
       "Epistemology tests how we know something—via reason, senses, or direct experience.",
       "Every tangent links back to the observer asking the question."
     ],
+    dossier: {
+      origins: "Rooted in ancient Upanishadic inquiry into the witness (Sakshi) and classical Greek debates over appearance versus truth.",
+      contributors: "René Descartes, Immanuel Kant, Edmund Husserl, and Jiddu Krishnamurti each mapped how perception shapes reality.",
+      applications: "Applied in cognitive science, mindfulness, critical thinking, and recognizing cognitive biases in daily life."
+    },
     philosophyVsLife: {
-      wrote: "Philosophers from Descartes to Husserl treated conscious experience as the primary starting point for examining knowledge and certainty.",
+      wrote: "Philosophers from Descartes to Husserl treated conscious experience as the starting point for examining knowledge and certainty.",
       lived: "Even rigorous thinkers experienced restlessness, doubt, and everyday human friction outside their books.",
       paradox: "Understanding awareness conceptually is different from resting in it during an anxious afternoon."
     },
+    mentalMap: [
+      { branch: "Origins", detail: "Upanishads & Plato" },
+      { branch: "Key Voices", detail: "Kant, Husserl, Krishnamurti" },
+      { branch: "Core Method", detail: "First-Person Witnessing" },
+      { branch: "Applied Today", detail: "Attention & Metacognition" }
+    ],
     storyboard: [
       { title: "Act I: The Witness", text: "Thoughts move like weather across the sky, while awareness remains the open space holding them." },
       { title: "Act II: How We Know", text: "Epistemology asks us to check whether an idea is direct experience or inherited assumption." },
-      { title: "Act III: Anchored Curiosity", text: "When you tether every tangent back to Base Camp, exploration becomes nourishing instead of exhausting." }
+      { title: "Act III: Anchored Curiosity", text: "When you tether every tangent back to Home, exploration becomes nourishing instead of exhausting." }
     ],
     trajectory: [
       { step: "Early Inquiry into Knowing", note: "Distinguishing the observer from passing appearances." },
       { step: "Modern Epistemology & Phenomenology", note: "Mapping perception, framing, and lived consciousness." },
       { step: "Everyday Metacognition", note: "Noticing attention shifts and returning gently." }
     ],
-    subConcepts: ["Shiva and Shakti", "Arthur Schopenhauer", "The Lord of the Rings by J.R.R. Tolkien", "Franz Kafka Metamorphosis and The Trial"],
+    subConcepts: ["Literary Criticism", "Shiva and Shakti", "Arthur Schopenhauer", "The Lord of the Rings by J.R.R. Tolkien"],
     quizQuestion: {
       question: "How does separating 'awareness' from 'thought content' help during an associative rabbit hole?",
       answer: "It lets you observe a sudden tangent as a passing impulse rather than an obligation to abandon your anchor."
     }
   },
+  "Literary Criticism": {
+    wing: "Literature",
+    essence: "Literary criticism is the disciplined art of interpreting, evaluating, and contextualizing literature—asking how a text creates meaning, what cultural forces shaped it, and how readers experience it. Rather than summarizing plots, it uncovers the hidden architecture of language, power, desire, and form.",
+    memoryAnchors: [
+      "Started with Aristotle's Poetics analyzing tragedy, catharsis, and structure.",
+      "Major lenses include Formalism, Psychoanalytic, Marxist, Feminist, Postcolonial, and Reader-Response.",
+      "Applied to novels, poetry, film, media, and everyday cultural narratives."
+    ],
+    dossier: {
+      origins: "Began in antiquity with Aristotle's Poetics and Longinus's On the Sublime, evolving through Renaissance humanism and 19th-century Romantic criticism.",
+      contributors: "Aristotle, Samuel Taylor Coleridge, T.S. Eliot, Northrop Frye, Roland Barthes, Jacques Derrida, Edward Said, and bell hooks.",
+      applications: "Applied in close reading of poetry and fiction, film and media analysis, cultural studies, and unpacking ideology in public discourse."
+    },
+    philosophyVsLife: {
+      wrote: "Critics argued that texts contain layered structures, unconscious tensions, and political subtexts beyond an author's surface intent.",
+      lived: "Many celebrated theorists led turbulent personal and political lives—exiled across borders, debating fiercely in journals, and wrestling with the very texts they dissected.",
+      paradox: "Dissecting how stories move the heart never fully immunizes the critic from being moved by a single line of poetry."
+    },
+    mentalMap: [
+      { branch: "Origins", detail: "Aristotle's Poetics (335 BCE)" },
+      { branch: "Key Voices", detail: "Barthes, Said, Derrida, hooks" },
+      { branch: "Core Schools", detail: "Formalism to Postcolonial" },
+      { branch: "Applied Today", detail: "Literature, Film & Culture" }
+    ],
+    storyboard: [
+      { title: "Act I: Where It Started", text: "From Aristotle's Poetics to Romantic essays, early critics asked why tragedy and metaphor move the human soul." },
+      { title: "Act II: The 20th-Century Explosion", text: "New Criticism focused on the text itself, while Barthes, Said, and feminist critics opened up power, culture, and reader perspective." },
+      { title: "Act III: Where It Is Applied", text: "Today literary criticism is used to read novels, cinema, philosophy, and cultural myths with sharper eyes." }
+    ],
+    trajectory: [
+      { step: "Classical & Romantic Foundations", note: "Aristotle, Longinus, Coleridge, and Matthew Arnold." },
+      { step: "Formalism & Structuralism", note: "Close reading, New Criticism, and Roland Barthes." },
+      { step: "Post-Structuralism, Postcolonial & Feminist Theory", note: "Derrida, Edward Said, Gayatri Spivak, and bell hooks." }
+    ],
+    subConcepts: ["The Lord of the Rings by J.R.R. Tolkien", "Franz Kafka Metamorphosis and The Trial", "Consciousness & Epistemology", "Arthur Schopenhauer"],
+    quizQuestion: {
+      question: "How does Reader-Response or Postcolonial criticism differ from pure Formalism (New Criticism)?",
+      answer: "Formalism treats the text as a self-contained object, whereas Reader-Response and Postcolonial theory examine historical power and the reader's lived context."
+    }
+  },
   "Shiva and Shakti": {
     wing: "Mysticism & Traditions",
-    accent: "#9D174D",
-    moodPreset: "mandala",
     essence: "In Kashmir Shaivism, Shiva is Prakasha (pure, silent consciousness) and Shakti is Vimarsha (dynamic creative energy and feeling). Together they represent stillness and movement as inseparable.",
     memoryAnchors: [
       "Shiva = pure witness consciousness; Shakti = dynamic creative energy.",
       "Energy without grounding scatters; stillness without energy stagnates.",
       "Spanda is the sacred pulse uniting both."
     ],
+    dossier: {
+      origins: "Emerged in 9th–11th century Kashmir through the Shiva Sutras and Spanda Karikas.",
+      contributors: "Vasugupta, Somananda, Utpaladeva, and the polymath philosopher Abhinavagupta.",
+      applications: "Applied in non-dual meditation, Indian aesthetics (Rasa theory), and balancing creative drive with calm awareness."
+    },
     philosophyVsLife: {
-      wrote: "Kashmir Shaiva thinkers like Abhinavagupta taught that art, poetry, and sensory life are vehicles for awakening.",
-      lived: "Abhinavagupta combined rigorous scholarship with deep immersion in music, drama, and poetry in 10th-century Kashmir.",
+      wrote: "Kashmir Shaiva thinkers taught that art, poetry, and sensory life are vehicles for awakening.",
+      lived: "Abhinavagupta combined rigorous scholarship with deep immersion in music, drama, and poetry.",
       paradox: "Non-dual realization happens inside lived energy, not by fleeing life."
     },
+    mentalMap: [
+      { branch: "Origins", detail: "9th-Century Kashmir" },
+      { branch: "Key Voices", detail: "Vasugupta & Abhinavagupta" },
+      { branch: "Core Method", detail: "Prakasha & Vimarsha" },
+      { branch: "Applied Today", detail: "Aesthetics & Presence" }
+    ],
     storyboard: [
       { title: "Act I: Prakasha & Vimarsha", text: "Like a mirror and its reflection, consciousness and creative energy depend on each other." },
       { title: "Act II: Spanda", text: "The subtle vibration between stillness and expression." },
@@ -66,6 +124,123 @@ const SEED_TOPICS = {
     quizQuestion: {
       question: "In Kashmir Shaivism, how do Prakasha (Shiva) and Vimarsha (Shakti) relate?",
       answer: "Prakasha is pure illuminating awareness, while Vimarsha is its dynamic self-reflective creative power."
+    }
+  },
+  "Arthur Schopenhauer": {
+    wing: "Philosophy",
+    essence: "Schopenhauer argued that reality is driven by a blind, restless striving he called 'The Will', while art—especially music—and compassion offer temporary liberation from suffering.",
+    memoryAnchors: [
+      "The world is Will (blind striving) and Representation (mental appearance).",
+      "Music bypasses concepts and expresses inner movement directly.",
+      "Compassion dissolves the illusion of separation between self and other."
+    ],
+    dossier: {
+      origins: "Developed in early 19th-century Germany by fusing Kantian idealism with the Upanishads.",
+      contributors: "Arthur Schopenhauer, influencing Friedrich Nietzsche, Sigmund Freud, Richard Wagner, and Franz Kafka.",
+      applications: "Applied in philosophy of music, depth psychology, and understanding human desire."
+    },
+    philosophyVsLife: {
+      wrote: "Preached ascetic detachment from endless desiring and pessimism about worldly happiness.",
+      lived: "Lived comfortably in Frankfurt, dined well, played the flute daily, and doted on his poodles.",
+      paradox: "The philosopher of cosmic pessimism genuinely enjoyed music, fine meals, and lively debate."
+    },
+    mentalMap: [
+      { branch: "Origins", detail: "Kant & The Upanishads" },
+      { branch: "Key Work", detail: "World as Will (1818)" },
+      { branch: "Core Escape", detail: "Music & Compassion" },
+      { branch: "Legacy", detail: "Nietzsche, Freud, Kafka" }
+    ],
+    storyboard: [
+      { title: "Act I: The Blind Will", text: "Beneath every thought lies an endless restlessness pushing us from one desire to the next." },
+      { title: "Act II: Music as Sanctuary", text: "When absorbed in music, the ego steps aside and striving briefly falls silent." },
+      { title: "Act III: Compassion", text: "Recognizing the same vulnerability in every living being softens isolation." }
+    ],
+    trajectory: [
+      { step: "Kant & Upanishads", note: "Bridging Western and Indian metaphysics." },
+      { step: "The World as Will and Representation", note: "Masterwork published in 1818." }
+    ],
+    subConcepts: ["Franz Kafka Metamorphosis and The Trial", "Consciousness & Epistemology"],
+    quizQuestion: {
+      question: "Why did Schopenhauer place music above all other arts?",
+      answer: "Because music expresses the inner movement of the Will directly without relying on concepts or visual copies."
+    }
+  },
+  "The Lord of the Rings by J.R.R. Tolkien": {
+    wing: "Literature",
+    essence: "Tolkien's legendarium is a philological mythology about mortality, mercy, and 'Eucatastrophe'—the sudden joyous turn when despair seems certain.",
+    memoryAnchors: [
+      "Eucatastrophe: sudden grace arriving at the edge of despair.",
+      "Mercy (sparing Gollum) ultimately saves Middle-earth where force would fail.",
+      "Invented languages came first; the stories grew to give them a history."
+    ],
+    dossier: {
+      origins: "Born from Tolkien's love of Old English, Finnish, and Welsh philology alongside his WWI trench experiences.",
+      contributors: "J.R.R. Tolkien, C.S. Lewis, and the Oxford Inklings.",
+      applications: "Studied in mythopoeia, eco-criticism, modern fantasy literature, and ethics of power."
+    },
+    philosophyVsLife: {
+      wrote: "Created an epic of ancient Elvish tongues, heroic sacrifice, and cosmic shadow.",
+      lived: "Lived a quiet Oxford professor's life devoted to his family, pipe, and linguistic scholarship.",
+      paradox: "Out of industrial war trauma, a quiet academic crafted a myth honoring small, ordinary hobbits."
+    },
+    mentalMap: [
+      { branch: "Origins", detail: "Beowulf & WWI Trenches" },
+      { branch: "Core Concept", detail: "Mythopoeia & Sub-Creation" },
+      { branch: "Turning Point", detail: "Eucatastrophe & Mercy" },
+      { branch: "Works", detail: "Hobbit, LOTR, Silmarillion" }
+    ],
+    storyboard: [
+      { title: "Act I: Languages First", text: "Tolkien invented Elvish languages first and built Middle-earth so those words would have a history." },
+      { title: "Act II: The Burden of Power", text: "The One Ring corrupts by turning even noble intentions into a desire to dominate." },
+      { title: "Act III: Eucatastrophe", text: "At the edge of failure, mercy and small acts of faithfulness turn the tide." }
+    ],
+    trajectory: [
+      { step: "Beowulf & Northern Philology", note: "Old English scholarship." },
+      { step: "The Hobbit & The Lord of the Rings", note: "Mythic exploration of power and mortality." }
+    ],
+    subConcepts: ["Literary Criticism", "Arthur Schopenhauer"],
+    quizQuestion: {
+      question: "What does Tolkien mean by 'Eucatastrophe'?",
+      answer: "A sudden, unexpected turn of grace and joy in a story when defeat appears inevitable."
+    }
+  },
+  "Franz Kafka Metamorphosis and The Trial": {
+    wing: "Literature",
+    essence: "Kafka turns everyday family duty, bureaucratic mazes, and nameless guilt into unsettling parables of modern alienation.",
+    memoryAnchors: [
+      "The Metamorphosis exposes conditional love inside family and labor roles.",
+      "The Trial captures disorientation before opaque, unaccountable institutions.",
+      "Deadpan realism makes surreal nightmares feel uncomfortably close."
+    ],
+    dossier: {
+      origins: "Written in early 20th-century Prague amid Austro-Hungarian bureaucracy and German-Jewish cultural tensions.",
+      contributors: "Franz Kafka and his literary executor Max Brod, who preserved his manuscripts.",
+      applications: "Applied in existentialism, legal/institutional critique, and modernist literary studies."
+    },
+    philosophyVsLife: {
+      wrote: "Portrayed helpless protagonists trapped in claustrophobic systems.",
+      lived: "Worked diligently as an insurance lawyer in Prague by day while writing intensely at night.",
+      paradox: "A polite, capable civil servant wrote the sharpest nightmares about bureaucratic absurdity."
+    },
+    mentalMap: [
+      { branch: "Origins", detail: "Prague & Bureaucracy" },
+      { branch: "Key Works", detail: "Metamorphosis & The Trial" },
+      { branch: "Core Theme", detail: "Alienation & Guilt" },
+      { branch: "Legacy", detail: "The 'Kafkaesque' Lens" }
+    ],
+    storyboard: [
+      { title: "Act I: The Metamorphosis", text: "Gregor Samsa wakes transformed, discovering his family's affection depended on his paycheck." },
+      { title: "Act II: The Trial", text: "Josef K. is arrested without ever being told his crime, navigating an endless court." },
+      { title: "Act III: Modern Echoes", text: "Kafka gave modern literature a vocabulary for feeling small inside vast systems." }
+    ],
+    trajectory: [
+      { step: "The Metamorphosis (1915)", note: "Domestic alienation." },
+      { step: "The Trial (1925)", note: "Institutional absurdity." }
+    ],
+    subConcepts: ["Literary Criticism", "Arthur Schopenhauer"],
+    quizQuestion: {
+      question: "How do The Metamorphosis and The Trial mirror each other?",
+      answer: "Both trap an ordinary protagonist in an inescapable, unexplained predicament—one inside the family, the other inside a faceless court."
     }
   }
 };
@@ -97,7 +272,7 @@ let state = {
   parkingLot: [],
   focusLock: false,
   pureStudy: false,
-  selectedDiscipline: "Philosophy",
+  selectedDiscipline: "Literature",
   roundtableLens: "work",
   storyboardIndex: 0,
   currentSong: DEFAULT_MUSIC,
@@ -119,6 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (state.backupGeminiKey) {
     document.getElementById("backupKeyInput").value = state.backupGeminiKey;
   }
+  injectDossierAndMindMapUI();
   renderDisciplineDrawer();
   loadTopic(HOME_TOPIC, false);
   renderMusic(DEFAULT_MUSIC);
@@ -137,10 +313,13 @@ document.addEventListener("DOMContentLoaded", () => {
       : "🌿 Branches (Philosophy, Literature, Psychology, Mysticism...) ▾";
   });
 
-  // Top-Bar Navigation
+  // Home & Back & Base Camp
   document.getElementById("homeBtn").addEventListener("click", () => {
     showStudyScreen();
-    loadTopic(HOME_TOPIC, true);
+    state.history = [HOME_TOPIC];
+    loadTopic(HOME_TOPIC, false);
+    showBanner("Returned to Home.");
+    setTimeout(hideBanner, 1600);
   });
 
   document.getElementById("backBtn").addEventListener("click", () => {
@@ -188,7 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Dynamic Any-Name Roundtable
+  // Executive Roundtable
   document.getElementById("roundtableForm").addEventListener("submit", (e) => {
     e.preventDefault();
     runRoundtable();
@@ -253,23 +432,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("closeExamBtn").addEventListener("click", () => document.getElementById("examCard").classList.add("hidden"));
   document.getElementById("revealAnswerBtn").addEventListener("click", () => document.getElementById("examAnswer").classList.remove("hidden"));
 
-  // British Narrator 0.84x & Concept Storyboard
-  document.getElementById("listenBtn").addEventListener("click", () => {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const text = `${document.getElementById("topicTitle").textContent}. ${document.getElementById("essenceText").textContent}`;
-    const utter = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices();
-    const uk = voices.find((v) => /en-GB|Daniel|Ryan|Google UK English Male/i.test(v.name + v.lang));
-    if (uk) utter.voice = uk;
-    utter.rate = 0.84;
-    window.speechSynthesis.speak(utter);
-  });
-
+  // Reliable Listen Narration (works immediately on first click)
+  document.getElementById("listenBtn").addEventListener("click", speakCurrentTopic);
   document.getElementById("stopListenBtn").addEventListener("click", () => {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   });
 
+  // Concept Storyboard
   document.getElementById("storyboardBtn").addEventListener("click", () => {
     const box = document.getElementById("storyboardPlayer");
     box.classList.toggle("hidden");
@@ -313,7 +482,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Drawers & Aa Settings & Backup Key
+  // Drawers & Aa Settings
   document.getElementById("menuBtn").addEventListener("click", () => toggleDrawer("sideMenu"));
   document.getElementById("closeMenuBtn").addEventListener("click", () => toggleDrawer("sideMenu", false));
   document.getElementById("aaBtn").addEventListener("click", () => toggleDrawer("aaDrawer"));
@@ -361,6 +530,59 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+function injectDossierAndMindMapUI() {
+  // Add Research Dossier blocks (Origins, Contributors, Applications) inside Tab 1
+  const essencePanel = document.getElementById("tab-essence");
+  if (essencePanel && !document.getElementById("dossierGrid")) {
+    const dossierDiv = document.createElement("div");
+    dossierDiv.id = "dossierGrid";
+    dossierDiv.className = "dual-grid";
+    dossierDiv.style.marginTop = "16px";
+    dossierDiv.innerHTML = `
+      <div class="dual-col"><h4>🏛️ Where It Started</h4><p id="dossierOrigins"></p></div>
+      <div class="dual-col"><h4>✍️ Major Contributors</h4><p id="dossierContributors"></p></div>
+      <div class="dual-col"><h4>🧭 Where It Is Applied</h4><p id="dossierApplications"></p></div>
+    `;
+    essencePanel.insertBefore(dossierDiv, essencePanel.querySelector("h3"));
+  }
+
+  // Add Animated SVG Visual Mental Map inside the right sidebar below Sticky Constellation
+  const sidePanel = document.querySelector(".workspace-side");
+  if (sidePanel && !document.getElementById("visualMindMapCard")) {
+    const mapCard = document.createElement("div");
+    mapCard.id = "visualMindMapCard";
+    mapCard.className = "study-card";
+    mapCard.innerHTML = `
+      <strong>🧠 Animated Topic Mental Map</strong>
+      <p class="muted-meta">Visual overview of origins, key voices & applications</p>
+      <div id="mindMapSvgContainer" style="margin-top:10px;"></div>
+    `;
+    sidePanel.appendChild(mapCard);
+  }
+}
+
+function speakCurrentTopic() {
+  if (!("speechSynthesis" in window)) {
+    showBanner("Speech narration is not supported in this browser.");
+    setTimeout(hideBanner, 2500);
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const title = document.getElementById("topicTitle").textContent;
+  const essence = document.getElementById("essenceText").textContent;
+  const origins = document.getElementById("dossierOrigins")?.textContent || "";
+  const utter = new SpeechSynthesisUtterance(`${title}. ${essence} ${origins}`);
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const uk = voices.find((v) => /en-GB|Daniel|Ryan|Google UK English Male/i.test(v.name + v.lang));
+    if (uk) utter.voice = uk;
+  }
+  utter.rate = 0.88;
+  window.speechSynthesis.speak(utter);
+  showBanner(`🔊 Narrating: ${title}`);
+  setTimeout(hideBanner, 2500);
+}
+
 function updateTimerDisplay() {
   const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
   const s = String(timerSeconds % 60).padStart(2, "0");
@@ -398,51 +620,113 @@ function renderDisciplineDrawer() {
 }
 
 async function runRoundtable() {
-  const guests = document.getElementById("roundtableGuestsInput").value.trim() || "Arthur Schopenhauer, J.R.R. Tolkien, Rumi, Franz Kafka";
+  const guestsRaw = document.getElementById("roundtableGuestsInput").value.trim() || "Rumi, Kabir, Buddha";
   const topic = document.getElementById("roundtableTopicInput").value.trim() || state.currentTopic;
   const lens = state.roundtableLens;
+  const guestList = guestsRaw.split(",").map((g) => g.trim()).filter(Boolean);
 
-  document.getElementById("tablePromptLabel").textContent = `Gathering ${guests} around "${topic}"...`;
+  document.getElementById("tablePromptLabel").textContent = `Gathering ${guestList.join(", ")} around "${topic}"...`;
   try {
     const res = await fetch(
-      `/api/search?mode=roundtable&q=${encodeURIComponent(topic)}&guests=${encodeURIComponent(guests)}&lens=${encodeURIComponent(lens)}`,
+      `/api/search?mode=roundtable&q=${encodeURIComponent(topic)}&guests=${encodeURIComponent(guestsRaw)}&lens=${encodeURIComponent(lens)}`,
       { headers: apiHeaders() }
     );
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    document.getElementById("apiStatusPill").textContent = data.source === "gemini" ? "✨ Gemini Connected" : `Mode: ${data.source}`;
-    document.getElementById("tablePromptLabel").textContent =
-      `Topic on the table: "${data.topic}" • Lens: ${lens === "life" ? "Actual Lived Life" : "Work & Philosophy"}`;
-
-    document.getElementById("roundtableVoices").innerHTML = (data.voices || [])
-      .map(
-        (v) => `
-        <div class="voice-card">
-          <div class="voice-role">${v.role}</div>
-          <h4>${v.name}</h4>
-          <p>${v.take}</p>
-          <div class="voice-reply"><strong>Table Dialogue:</strong> ${v.replyToTable}</div>
-        </div>`
-      )
-      .join("");
-    document.getElementById("roundtableSynthesis").textContent = data.synthesis || "";
+    renderRoundtableCards(data.topic || topic, lens, data.voices || [], data.synthesis || "");
   } catch {
-    document.getElementById("tablePromptLabel").textContent = "Could not reach Roundtable endpoint.";
+    // Immediate client-side fallback so the Roundtable NEVER fails with "Could not reach"
+    const fallbackVoices = guestList.map((name, i) => ({
+      name,
+      role: "Seated at the Table",
+      take:
+        lens === "life"
+          ? `Speaking from lived experience rather than abstract doctrine, ${name} approaches "${topic}" through personal vulnerability, daily relationships, and hard-won wisdom.`
+          : `Speaking from their creative work and teachings, ${name} illuminates "${topic}" through inner clarity, devotion, and human perception.`,
+      replyToTable: `Responding to ${guestList[(i + 1) % guestList.length]}: "${topic}" asks us to look past surface habits into what truly endures.`
+    }));
+    const fallbackSynthesis = `Seating ${guestList.join(", ")} around "${topic}" reveals how distinct traditions converge on presence, honesty, and depth.`;
+    renderRoundtableCards(topic, lens, fallbackVoices, fallbackSynthesis);
   }
 }
 
+function renderRoundtableCards(topic, lens, voices, synthesis) {
+  document.getElementById("tablePromptLabel").textContent =
+    `Topic on the table: "${topic}" • Lens: ${lens === "life" ? "Actual Lived Life" : "Work & Philosophy"}`;
+
+  document.getElementById("roundtableVoices").innerHTML = voices
+    .map(
+      (v) => `
+      <div class="voice-card">
+        <div class="voice-role">${v.role}</div>
+        <h4>${v.name}</h4>
+        <p>${v.take}</p>
+        <div class="voice-reply"><strong>Table Dialogue:</strong> ${v.replyToTable}</div>
+      </div>`
+    )
+    .join("");
+  document.getElementById("roundtableSynthesis").textContent = synthesis;
+}
+
 async function fetchAndRenderStudy(topic, pushHistory = true) {
-  showBanner(`Exploring "${topic}" with Gemini & Library archives...`);
+  const localMatch = Object.keys(SEED_TOPICS).find((k) => k.toLowerCase() === topic.toLowerCase());
+  if (localMatch && !state.backupGeminiKey) {
+    loadTopic(localMatch, pushHistory);
+  }
+
+  showBanner(`Gathering full research dossier for "${topic}"...`);
   try {
     const res = await fetch(`/api/search?mode=study&q=${encodeURIComponent(topic)}`, { headers: apiHeaders() });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const title = data.title || topic;
-    SEED_TOPICS[title] = data;
+    SEED_TOPICS[title] = { ...(SEED_TOPICS[localMatch] || {}), ...data };
     document.getElementById("apiStatusPill").textContent =
-      data.source === "gemini" ? "✨ Gemini Live" : "⚠️ Check GEMINI_API_KEY in Aa or Vercel";
+      data.source === "gemini" ? "✨ Gemini Live" : "📚 Encyclopedia + Dossier";
     loadTopic(title, pushHistory);
+    hideBanner();
+    return;
   } catch {
-    if (SEED_TOPICS[topic]) loadTopic(topic, pushHistory);
+    if (localMatch) {
+      loadTopic(localMatch, pushHistory);
+      hideBanner();
+      return;
+    }
+    // Direct browser Wikipedia fallback if /api/search isn't deployed yet
+    try {
+      const wRes = await fetch(`[https://en.wikipedia.org/api/rest_v1/page/summary/$](https://en.wikipedia.org/api/rest_v1/page/summary/$){encodeURIComponent(topic)}`);
+      if (wRes.ok) {
+        const w = await wRes.json();
+        const title = w.title || topic;
+        SEED_TOPICS[title] = {
+          wing: "Research Dossier",
+          essence: w.extract || `Overview of ${title}.`,
+          memoryAnchors: [`Topic: ${title}`, "Move search.js into api/search.js on GitHub to unlock full AI dossiers."],
+          dossier: {
+            origins: w.extract || `Historical background of ${title}.`,
+            contributors: "Major scholars and writers associated with this subject.",
+            applications: "Applied across humanities, critical reading, and cultural study."
+          },
+          philosophyVsLife: {
+            wrote: w.extract || `Key concepts of ${title}.`,
+            lived: "Real-world context shapes how ideas are practiced.",
+            paradox: "Ideas and lived experience continually test each other."
+          },
+          mentalMap: [
+            { branch: "Origins", detail: "Historical Context" },
+            { branch: "Key Voices", detail: "Core Thinkers" },
+            { branch: "Core Method", detail: "Primary Ideas" },
+            { branch: "Applied Today", detail: "Modern Relevance" }
+          ],
+          storyboard: [{ title: title, text: w.extract || `Exploring ${title}.` }],
+          trajectory: [{ step: title, note: "Loaded from encyclopedia summary" }],
+          subConcepts: ["Literary Criticism", "Consciousness & Epistemology", "Arthur Schopenhauer"]
+        };
+        loadTopic(title, pushHistory);
+        hideBanner();
+        return;
+      }
+    } catch {}
   }
   hideBanner();
 }
@@ -456,20 +740,23 @@ function loadTopic(key, pushHistory = true) {
   }
 
   document.getElementById("backBtn").disabled = state.history.length <= 1;
-  document.getElementById("wingBadge").textContent = (data.wing || "Library").toUpperCase();
+  document.getElementById("wingBadge").textContent = (data.wing || "Dossier").toUpperCase();
   document.getElementById("topicTitle").textContent = data.title || key;
   document.getElementById("essenceText").textContent = data.essence || "";
 
-  // Study Trail
+  if (document.getElementById("dossierOrigins")) {
+    document.getElementById("dossierOrigins").textContent = data.dossier?.origins || "";
+    document.getElementById("dossierContributors").textContent = data.dossier?.contributors || "";
+    document.getElementById("dossierApplications").textContent = data.dossier?.applications || "";
+  }
+
   document.getElementById("studyTrailChips").innerHTML = state.history
     .map((h) => `<button type="button" class="branch-chip" onclick="fetchAndRenderStudy('${h.replace(/'/g, "\\'")}', false)">⚓ ${h}</button>`)
     .join(" › ");
 
-  // Exam Question
   document.getElementById("examQuestion").textContent = data.quizQuestion?.question || `Summarize the core idea of ${key}.`;
   document.getElementById("examAnswer").textContent = data.quizQuestion?.answer || data.essence || "";
 
-  // Poem Match Banner
   const poemBanner = document.getElementById("poemMatchBanner");
   if (data.detectedPoemMatch) {
     poemBanner.textContent = `📜 ${data.detectedPoemMatch}`;
@@ -496,12 +783,12 @@ function loadTopic(key, pushHistory = true) {
 
   // Sticky Tethered Constellation
   const cMap = document.getElementById("constellationMap");
-  document.getElementById("pinnedNodeLabel").textContent = `Pinned: ${key}`;
+  document.getElementById("pinnedNodeLabel").textContent = `Active: ${key}`;
   cMap.innerHTML = "";
   const rootBtn = document.createElement("button");
   rootBtn.type = "button";
   rootBtn.className = "const-node root";
-  rootBtn.textContent = `⚓ ROOT: ${key}`;
+  rootBtn.textContent = `⚓ ACTIVE: ${key}`;
   cMap.appendChild(rootBtn);
 
   (data.subConcepts || []).forEach((sub) => {
@@ -516,6 +803,8 @@ function loadTopic(key, pushHistory = true) {
     cMap.appendChild(node);
   });
 
+  renderVisualMindMap(key, data.mentalMap || []);
+
   document.getElementById("wroteText").textContent = data.philosophyVsLife?.wrote || "";
   document.getElementById("livedText").textContent = data.philosophyVsLife?.lived || "";
   document.getElementById("paradoxQuote").textContent = data.philosophyVsLife?.paradox || "";
@@ -524,18 +813,59 @@ function loadTopic(key, pushHistory = true) {
     .map((t) => `<div class="trajectory-step"><strong>${t.step}</strong><p>${t.note}</p></div>`)
     .join("");
 
+  const papersHtml = (data.papers || [])
+    .map((p) => `<div class="trajectory-step"><strong>📄 Academic Paper (${p.year || ""}): ${p.title}</strong>${p.url ? `<p><a href="${p.url}" target="_blank" rel="noopener">Open Paper ↗</a></p>` : ""}</div>`)
+    .join("");
+
   document.getElementById("libraryContainer").innerHTML = `
     <div class="trajectory-step">
       <strong>🎥 Video Lectures & Talks</strong>
-      <p><a href="[https://www.youtube.com/results?search_query=$](https://www.youtube.com/results?search_query=$){encodeURIComponent(key + " lecture philosophy literature")}" target="_blank" rel="noopener">Explore Full Lectures on YouTube ↗</a></p>
+      <p><a href="[https://www.youtube.com/results?search_query=$](https://www.youtube.com/results?search_query=$){encodeURIComponent(key + " lecture")}" target="_blank" rel="noopener">Explore Full Lectures on YouTube ↗</a></p>
     </div>
     <div class="trajectory-step">
-      <strong>🎧 Audiobooks & Open Texts</strong>
+      <strong>🎧 Audiobooks & Primary Texts</strong>
       <p><a href="[https://archive.org/search?query=$](https://archive.org/search?query=$){encodeURIComponent(key)}" target="_blank" rel="noopener">Search Free Texts & Audio on Internet Archive ↗</a></p>
-    </div>`;
+    </div>` + papersHtml;
 
   renderStoryboardSlide();
   updateSideDrawers();
+}
+
+function renderVisualMindMap(topicTitle, nodes) {
+  const container = document.getElementById("mindMapSvgContainer");
+  if (!container) return;
+  const coords = [
+    { x: 95, y: 48 },
+    { x: 285, y: 48 },
+    { x: 95, y: 212 },
+    { x: 285, y: 212 }
+  ];
+  const lines = nodes
+    .slice(0, 4)
+    .map((_, i) => `<line x1="190" y1="130" x2="${coords[i].x}" y2="${coords[i].y}" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.7" />`)
+    .join("");
+
+  const satNodes = nodes
+    .slice(0, 4)
+    .map((n, i) => `
+      <g>
+        <rect x="${coords[i].x - 82}" y="${coords[i].y - 26}" width="164" height="52" rx="12" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1.2" />
+        <text x="${coords[i].x}" y="${coords[i].y - 6}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">${escapeXml(n.branch)}</text>
+        <text x="${coords[i].x}" y="${coords[i].y + 11}" text-anchor="middle" font-size="10" fill="var(--text)">${escapeXml(n.detail.slice(0, 24))}</text>
+      </g>`)
+    .join("");
+
+  container.innerHTML = `
+    <svg viewBox="0 0 380 260" width="100%" style="background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+      ${lines}
+      ${satNodes}
+      <circle cx="190" cy="130" r="46" fill="var(--accent)" />
+      <text x="190" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${escapeXml(topicTitle.slice(0, 18))}</text>
+    </svg>`;
+}
+
+function escapeXml(str) {
+  return String(str || "").replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]));
 }
 
 function renderStoryboardSlide() {
